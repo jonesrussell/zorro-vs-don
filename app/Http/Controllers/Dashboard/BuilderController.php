@@ -38,4 +38,23 @@ class BuilderController extends Controller
 
         return response()->json(['success' => true]);
     }
+
+    public function publish(Request $request, Comic $comic): JsonResponse
+    {
+        $validated = $request->validate([
+            'publish_now' => ['required', 'boolean'],
+            'scheduled_at' => ['required_if:publish_now,false', 'nullable', 'date'],
+        ]);
+
+        if ($validated['publish_now']) {
+            $comic->publish();
+        } else {
+            $comic->schedule(new \DateTime($validated['scheduled_at']));
+        }
+
+        return response()->json([
+            'success' => true,
+            'comic' => $comic->fresh(),
+        ]);
+    }
 }

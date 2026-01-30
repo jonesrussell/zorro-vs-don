@@ -67,3 +67,35 @@ test('user can save comic project data', function () {
     $comic->refresh();
     expect($comic->project_data)->toBe($projectData);
 });
+
+test('user can publish comic immediately', function () {
+    $user = User::factory()->create();
+    $comic = Comic::factory()->create();
+
+    $response = $this->actingAs($user)->post("/dashboard/builder/{$comic->id}/publish", [
+        'publish_now' => true,
+    ]);
+
+    $response->assertOk();
+
+    $comic->refresh();
+    expect($comic->status)->toBe(\App\Enums\ComicStatus::Published);
+    expect($comic->published_at)->not->toBeNull();
+});
+
+test('user can schedule comic for later', function () {
+    $user = User::factory()->create();
+    $comic = Comic::factory()->create();
+    $scheduledAt = now()->addDay()->startOfHour();
+
+    $response = $this->actingAs($user)->post("/dashboard/builder/{$comic->id}/publish", [
+        'publish_now' => false,
+        'scheduled_at' => $scheduledAt->toIso8601String(),
+    ]);
+
+    $response->assertOk();
+
+    $comic->refresh();
+    expect($comic->status)->toBe(\App\Enums\ComicStatus::Scheduled);
+    expect($comic->published_at->toDateTimeString())->toBe($scheduledAt->toDateTimeString());
+});

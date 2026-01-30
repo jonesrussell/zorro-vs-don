@@ -20,6 +20,7 @@ Route::middleware(['auth', 'verified'])->prefix('dashboard')->name('dashboard.')
     Route::resource('comics', DashboardComicController::class)->only(['index', 'create', 'store', 'destroy']);
     Route::get('builder/{comic}', [BuilderController::class, 'show'])->name('builder.show');
     Route::put('builder/{comic}/save', [BuilderController::class, 'save'])->name('builder.save');
+    Route::post('builder/{comic}/publish', [BuilderController::class, 'publish'])->name('builder.publish');
     Route::resource('assets', AssetController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::get('assets/search', [AssetController::class, 'search'])->name('assets.search');
 });
