@@ -1,0 +1,58 @@
+Create a **3-panel horizontal newspaper-style comic strip** titled **ZORRO VS. DON** featuring three illustrated characters: **Zorro** a sleek black cat with bright green eyes, **Donnie** 75-year-old white man; baseball-style hat, plaid button-up shirt, slacks, slippers; cranky but lovable, and **Dara** adult daughter, warm and affectionate. Use **clean black outlines**, **flat muted colors** with one bright accent, hand-lettered speech balloons, and clear facial expressions. Keep the tone **light, witty, family-friendly** and end with a visual gag in panel three. No copyrighted characters or logos.
+
+---
+
+### Panel-by-panel directions
+
+**Panel 1 — Setup**  
+- **Scene:** Front yard or porch. Donnie, agitated, points off-panel while holding an empty coffee mug.  
+- **Donnie dialogue:** **That *%&^# cat was trying to eat my birds outside.** Use cartoon-style censored symbols for the swear.  
+- **Zorro thought bubble:** **Crazy old man, ran outside in his robe.**  
+- **Visual:** Zorro sits nearby with a sly, half-amused expression, plotting his next move.
+
+**Panel 2 — Charm and deception**  
+- **Scene:** Same yard, closer framing. Dara kneels or stands with Zorro in her arms; Zorro jumps down and rubs or rolls around her feet in the dirt.  
+- **Dara dialogue:** **My baby kitty.**  
+- **Donnie dialogue:** **Good kitty?! He's an $%@$. Thinks he's the boss.** Use censored symbols.  
+- **Visual:** Zorro looks adoring toward Dara while deliberately getting dirty; Donnie looks exasperated.
+
+**Panel 3 — Punchline reveal**  
+- **Scene:** Interior shot of Donnie’s bedroom or bed. Zorro is gleefully rolling on Donnie’s clean sheets with dirty paws.  
+- **Zorro thought bubble:** **Perfect... now to roll around in the old man’s bed.**  
+- **Visual gag:** Close-up of a dirty paw print or a small hairball in Donnie’s slipper; Zorro winks at the reader. No extra dialogue needed beyond the thought bubble.
+
+---
+
+### Art direction and technical specs
+
+- **Style:** Classic newspaper comic with bold black ink outlines, flat color fills, subtle paper texture optional, and hand-lettered text.  
+- **Palette:** Muted blues, warm beige, one accent color such as Dara’s sweater or Zorro’s eyes.  
+- **Layout:** Three equal horizontal panels, left-to-right reading.  
+- **Resolution:** Recommend 1200 × 400 px or similar 3:1 ratio.  
+- **Text:** Keep each speech balloon to one short sentence and use readable, slightly rounded hand-lettering.  
+- **Character design notes:**  
+  - **Zorro:** black fur, pointed ears, bright green eyes, mischievous smile.  
+  - **Donnie:** gray hair, baseball hat, plaid shirt, slippers with a perpetually grumpy expression.  
+  - **Dara:** brown hair, warm smile, casual clothing with affectionate body language.  
+- **Accessibility:** Ensure high contrast between text and background for readability.
+
+---
+
+### Tone, content rules, and small details
+
+- **Tone:** Warm and gently mischievous with cartoonish censored expletives for Donnie.  
+- **Humor:** Visual gag only in panel three; avoid mean-spirited or violent jokes.  
+- **Props:** Coffee mug, birds implied off-panel, dirt on Dara’s shoes, Donnie’s slippers and bed.  
+- **Do not include:** Real brand logos, copyrighted character references, or explicit content.
+
+---
+
+**Dialogue snippets to copy-paste**  
+- **Panel 1 Donnie:** **That *%&^# cat was trying to eat my birds outside.**  
+- **Panel 1 Zorro thought:** **Crazy old man, ran outside in his robe.**  
+- **Panel 2 Dara:** **My baby kitty.**  
+- **Panel 2 Donnie:** **Good kitty?! He's an $%@$. Thinks he's the boss.**  
+- **Panel 3 Zorro thought:** **Perfect... now to roll around in the old man’s bed.**
+
+---
+
