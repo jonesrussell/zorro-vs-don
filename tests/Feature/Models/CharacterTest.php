@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Asset;
 use App\Models\Character;
 
 test('character can be created with required attributes', function () {
@@ -22,4 +23,11 @@ test('characters are ordered by sort_order by default', function () {
     $characters = Character::all();
 
     expect($characters->pluck('name')->toArray())->toBe(['Zorro', 'Donnie', 'Dara']);
+});
+
+test('character has many assets', function () {
+    $character = Character::factory()->create(['name' => 'Zorro']);
+    Asset::factory()->count(3)->create(['character_id' => $character->id]);
+
+    expect($character->assets)->toHaveCount(3);
 });
