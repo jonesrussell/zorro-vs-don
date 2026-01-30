@@ -34,7 +34,7 @@ class ComicFactory extends Factory
         ]);
     }
 
-    public function scheduled(\DateTime $at = null): static
+    public function scheduled(\DateTimeInterface $at = null): static
     {
         return $this->state(fn (array $attributes) => [
             'status' => ComicStatus::Scheduled,
