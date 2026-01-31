@@ -67,7 +67,9 @@ defineProps<Props>();
             </section>
 
             <section v-else class="py-12 text-center">
-                <p class="text-gray-500">No comics published yet. Check back soon!</p>
+                <p class="text-gray-500">
+                    No comics published yet. Check back soon!
+                </p>
             </section>
 
             <!-- Archive -->

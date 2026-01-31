@@ -46,7 +46,9 @@ const breadcrumbs: BreadcrumbItem[] = [
                         :alt="asset.name"
                         class="h-full w-full object-contain"
                     />
-                    <div class="mt-1 truncate text-center text-xs">{{ asset.name }}</div>
+                    <div class="mt-1 truncate text-center text-xs">
+                        {{ asset.name }}
+                    </div>
                 </div>
             </div>
         </div>

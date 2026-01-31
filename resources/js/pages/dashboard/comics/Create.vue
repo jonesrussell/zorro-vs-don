@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { Head } from '@inertiajs/vue3';
 import { useForm } from '@inertiajs/vue3';
-import AppLayout from '@/layouts/AppLayout.vue';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import AppLayout from '@/layouts/AppLayout.vue';
 import type { BreadcrumbItem } from '@/types';
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -37,7 +37,10 @@ function submit() {
                         v-model="form.title"
                         placeholder="Episode 1: The Beginning"
                     />
-                    <p v-if="form.errors.title" class="mt-1 text-sm text-red-500">
+                    <p
+                        v-if="form.errors.title"
+                        class="mt-1 text-sm text-red-500"
+                    >
                         {{ form.errors.title }}
                     </p>
                 </div>

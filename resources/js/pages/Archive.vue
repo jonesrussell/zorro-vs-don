@@ -50,7 +50,9 @@ defineProps<Props>();
                     <p class="mt-1 text-sm group-hover:text-blue-500">
                         {{ comic.title }}
                     </p>
-                    <p class="text-xs text-gray-400">{{ comic.published_at }}</p>
+                    <p class="text-xs text-gray-400">
+                        {{ comic.published_at }}
+                    </p>
                 </Link>
             </div>
         </main>
