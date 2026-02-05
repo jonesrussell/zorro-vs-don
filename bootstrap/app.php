@@ -6,6 +6,7 @@ use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
+use Symfony\Component\HttpFoundation\Response;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -23,5 +24,15 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        $exceptions->respond(function (Response $response, \Throwable $e, \Illuminate\Http\Request $request): Response {
+            if (
+                $response->getStatusCode() === 404
+                && $request->header('X-Inertia')
+                && str_starts_with($request->path(), 'dashboard/builder/')
+            ) {
+                return redirect()->route('dashboard')->with('error', 'Comic not found.');
+            }
+
+            return $response;
+        });
     })->create();

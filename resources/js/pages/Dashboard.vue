@@ -20,6 +20,10 @@ interface Props {
         published: number;
         total: number;
     };
+    flash?: {
+        error?: string;
+        message?: string;
+    };
 }
 
 defineProps<Props>();
@@ -34,6 +38,12 @@ const breadcrumbs: BreadcrumbItem[] = [
 
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="p-6">
+            <div
+                v-if="flash?.error"
+                class="mb-4 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-800 dark:bg-red-950/30 dark:text-red-200"
+            >
+                {{ flash.error }}
+            </div>
             <!-- Stats -->
             <div class="mb-8 grid gap-4 md:grid-cols-3">
                 <div class="rounded-lg border p-4">

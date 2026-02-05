@@ -4,84 +4,97 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-ZORRO VS. DON is a Laravel 12 full-stack web application featuring comic strip content. The stack consists of:
-- **Backend**: Laravel 12 (PHP 8.4+), Fortify authentication, SQLite
-- **Frontend**: Vue 3 + TypeScript, Inertia.js v2, Tailwind CSS v4
+ZORRO VS. DON is a Laravel 12 full-stack web application for creating and publishing comic strips. The stack consists of:
+- **Backend**: Laravel 12 (PHP 8.3), Fortify authentication, MariaDB 10.11
+- **Frontend**: Vue 3 + TypeScript, Inertia.js v2, Tailwind CSS v4, VueKonva (canvas)
 - **Build**: Vite 7, Wayfinder for type-safe routes
-- **Testing**: Pest 4
+- **Testing**: Pest 4 (PHP), Vitest (JS)
+- **Environment**: DDEV (Nginx-FPM)
 
 ## Common Commands
 
+All PHP/artisan commands must run through DDEV:
+
 ```bash
 # Development
-composer run dev          # Start all services (server, queue, logs, Vite)
-composer run dev:ssr      # Start with SSR enabled
+ddev start                                          # Start DDEV environment
+composer run dev                                    # Start all services (server, queue, logs, Vite)
 
 # Testing
-composer run test         # Run lint + all tests
-php artisan test --compact # Run tests with compact output
-php artisan test --compact --filter=TestName  # Run specific test
+ddev exec php artisan test --compact                # Run all tests
+ddev exec php artisan test --compact --filter=Name  # Run specific test
+npm run test                                        # Run JS/TS tests (Vitest)
 
 # Code Formatting
-vendor/bin/pint --dirty   # Format PHP (only modified files)
-npm run lint              # Fix JavaScript/TypeScript
-npm run format            # Format Vue/TypeScript with Prettier
+ddev exec vendor/bin/pint --dirty                   # Format PHP (only modified files)
+npm run lint                                        # Fix JavaScript/TypeScript (ESLint)
+npm run format                                      # Format Vue/TypeScript (Prettier)
+
+# Database
+ddev exec php artisan migrate:fresh --seed          # Reset and seed database
 
 # Build
-npm run build             # Production build
-npm run build:ssr         # Production build with SSR
+npm run build                                       # Production build
 
 # Create Files
-php artisan make:test --pest FeatureName           # Feature test
-php artisan make:test --pest --unit UnitName       # Unit test
-php artisan make:model ModelName -mfs              # Model + migration + factory + seeder
+ddev exec php artisan make:test --pest FeatureName  # Feature test
+ddev exec php artisan make:model ModelName -mfs     # Model + migration + factory + seeder
 ```
 
 ## Architecture
 
 ### Domain Models
 
-The core domain revolves around comics and their visual assets:
+- **Comic** - A comic strip with title, slug, `ComicStatus` enum (Draft, Scheduled, Published). Stores the entire builder state as JSON in `project_data` (array of 3 panels, each with layers). Methods: `publish()`, `schedule(\DateTimeInterface)`. Scopes: `published()`, `scheduledAndDue()`. Auto-generates slug from title.
+- **Character** - Zorro (cat), Don (old man), Dara (daughter). Has `name`, `color`, `sort_order`. Has many Assets.
+- **Asset** - SVG visual elements stored in `storage/app/public/assets/`. Has `category` (`AssetCategory` enum: Character, Background, Prop, Bubble, Effect), optional `character_id` FK, `is_system` flag. Belongs to many Tags.
+- **Factories**: `ComicFactory` (states: `->published()`, `->scheduled()`), `AssetFactory`, `CharacterFactory`
 
-- **Comic** - A comic strip with title, slug, status, and ordered panels. Uses `ComicStatus` enum (Draft, Scheduled, Published).
-- **Asset** - Reusable visual elements (characters, backgrounds, props) stored in `storage/app/public/assets`.
-- **Panel** - Individual frames within a comic, ordered by `order` column.
-- **PanelAsset** - Pivot linking panels to assets with positioning data (x, y, width, height, z_index, rotation).
+### Comic Builder
 
-### Directory Structure
-- `app/Http/Controllers/` - HTTP controllers, use `Inertia::render()` for responses
-  - `Dashboard/` - Authenticated admin controllers (ComicController, AssetController, BuilderController)
-  - `Public/` - Public-facing controllers (HomeController, ComicController, ArchiveController)
-- `app/Http/Requests/` - Form Request validation classes
-- `app/Enums/` - PHP enums (ComicStatus)
-- `app/Actions/Fortify/` - Fortify authentication actions
-- `resources/js/pages/` - Vue page components (Inertia)
-  - `dashboard/` - Admin pages (comics/, assets/, builder/)
-- `resources/js/components/` - Reusable Vue components
-- `resources/js/actions/` - Wayfinder-generated route functions (auto-generated)
-- `routes/web.php` - Main web routes
-- `routes/settings.php` - Settings-related routes
+The builder (`/dashboard/builder/{comic}`) is a VueKonva-based visual editor for 3-panel comic strips.
+
+**Canvas structure**: 1228x412px (3 panels of 400x400 with 8px gutters, 6px outer frame). Black fill canvas with white panel rects creates bold comic borders.
+
+**Layer types** (discriminated union in TypeScript):
+- `BuilderAssetLayer` - SVG asset with position, scaleX/scaleY, rotation, opacity
+- `BuilderTextLayer` - Text with font properties (family, size, color, style, alignment)
+
+**Composables** (`resources/js/composables/`):
+- `useBuilderState` - Core state: add/remove/update/duplicate/reorder layers, text layers, background layers
+- `useBuilderHistory` - Snapshot-based undo/redo (max 50, JSON deep copies)
+- `useBuilderViewport` - Pan/zoom (0.1x-5x), fit-to-view, screen-to-canvas coordinate conversion
+- `useBuilderClipboard` - Copy/paste layers between panels
+- `useBuilderKeyboard` - Shortcuts (Ctrl+Z/Y, Delete, Ctrl+D, arrows, V/T tool switch)
+
+**Components** (`resources/js/components/builder/`):
+- `BuilderCanvas` - Main Konva stage with two layers (content + UI/transformer)
+- `BuilderCanvasAsset` / `BuilderCanvasText` - Individual layer renderers
+- `BuilderAssetsPanel` - Left sidebar: assets grouped by category, searchable, drag-to-canvas
+- `BuilderLayersPanel` - Right sidebar bottom: layer list with reorder/visibility/delete
+- `BuilderPropertiesPanel` - Right sidebar top: position/scale/rotation/opacity/text property editing
+- `BuilderToolbar` - Top bar: select/text tool, zoom controls, undo/redo
+
+### SVG Assets & Seeders
+
+Source SVGs live in `resources/svg/` (characters/, backgrounds/, system/). `AssetSeeder` copies them to storage and creates Asset records. `CharacterSeeder` creates the 3 characters. Seeders use `updateOrCreate()` for idempotency.
 
 ### Key Patterns
 
-**Inertia Routing**: Controllers render Vue pages directly via `Inertia::render('PageName', $props)`. No Blade views for page content.
+**Inertia Routing**: Controllers render Vue pages via `Inertia::render('PageName', $props)`. No Blade views for page content.
 
-**Type-Safe Frontend Routes**: Import from `@/actions/` for controller actions or `@/routes/` for named routes. Wayfinder auto-generates TypeScript functions.
+**Type-Safe Frontend Routes**: Import from `@/actions/` (controllers) or `@/routes/` (named routes). Wayfinder auto-generates TypeScript functions.
 
-**Laravel 12 Middleware**: Configured in `bootstrap/app.php` via `withMiddleware()`, not in `app/Http/Kernel.php`.
-
-**Authentication**: Fortify provides headless auth backend. Frontend handles UI.
+**Form Request Validation**: All controller validation uses dedicated Form Request classes (e.g., `SaveBuilderRequest`), not inline validation. Rules use array syntax.
 
 **Route Organization**:
-- `/` - Public home (latest published comics)
-- `/comic/{comic:slug}` - Public comic view (published only)
-- `/archive` - Paginated archive of published comics
-- `/dashboard` - Authenticated admin area
+- `/` - Public home, `/comic/{slug}` - Comic view, `/archive` - Paginated archive
+- `/dashboard` - Admin area (auth required)
 - `/dashboard/comics` - Comic CRUD
-- `/dashboard/assets` - Asset management
-- `/dashboard/builder/{comic}` - Visual comic builder
+- `/dashboard/assets` - Asset management with search
+- `/dashboard/builder/{comic}` - Builder (show, save, publish, render endpoints)
 
-**Publishing Workflow**: Comics use a status enum (Draft → Scheduled → Published). The `publish` endpoint accepts optional `published_at` for scheduling. A scheduled command `comics:publish-scheduled` runs to publish scheduled comics when their time arrives.
+**Publishing Workflow**: Draft → Scheduled → Published. `comics:publish-scheduled` command handles scheduled publishing.
 
 ## Skills Activation
 
@@ -96,23 +109,22 @@ Activate domain-specific skills when working in these areas:
 
 ### PHP
 - Use curly braces for all control structures
-- PHP 8 constructor property promotion: `public function __construct(public Service $service) {}`
+- PHP 8 constructor property promotion
 - Explicit return type declarations on all methods
 - Enum keys use TitleCase
-- Prefer PHPDoc blocks over inline comments
 - Use `config()` not `env()` outside config files
 - Eager load relationships to prevent N+1 queries
+- Models use `casts()` method, not `$casts` property
 
 ### Frontend
 - Vue components require a single root element
-- Use existing Tailwind patterns before adding new ones
 - Path alias: `@/` maps to `resources/js/`
 
 ### Testing
 - Every change must have tests
-- Use factories for test models (ComicFactory, AssetFactory, PanelFactory available)
+- Use factories for test models (ComicFactory, AssetFactory, CharacterFactory available)
 - Most tests should be feature tests
-- Run `vendor/bin/pint --dirty` before finalizing PHP changes
+- Run `ddev exec vendor/bin/pint --dirty` before finalizing PHP changes
 - Comic tests: use `Comic::factory()->published()` for published state, `->scheduled()` for scheduled
 
 ## Laravel Boost MCP Tools

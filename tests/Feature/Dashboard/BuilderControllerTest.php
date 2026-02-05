@@ -11,6 +11,19 @@ test('builder requires authentication', function () {
     $this->get("/dashboard/builder/{$comic->id}")->assertRedirect('/login');
 });
 
+test('missing comic redirects to dashboard with flash when requested via Inertia', function () {
+    $user = User::factory()->create();
+
+    $response = $this->actingAs($user)
+        ->get('/dashboard/builder/99999', [
+            'X-Inertia' => 'true',
+            'X-Inertia-Version' => '1',
+        ]);
+
+    $response->assertRedirect(route('dashboard'));
+    $response->assertSessionHas('error', 'Comic not found.');
+});
+
 test('user can view builder for a comic', function () {
     $user = User::factory()->create();
     $comic = Comic::factory()->create(['title' => 'Test Comic']);
