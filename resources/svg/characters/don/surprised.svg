@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160">
+  <!-- Head -->
+  <circle cx="60" cy="35" r="18" fill="#f5deb3" stroke="#000" stroke-width="3"/>
+  <!-- White hair (standing up slightly from surprise) -->
+  <path d="M42 30 Q42 13 60 12 Q78 13 78 30" fill="#fff" stroke="#000" stroke-width="3"/>
+  <path d="M42 30 Q38 18 44 12" fill="#fff" stroke="#000" stroke-width="2"/>
+  <path d="M78 30 Q82 18 76 12" fill="#fff" stroke="#000" stroke-width="2"/>
+  <path d="M54 14 Q56 6 58 14" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <path d="M62 14 Q64 6 66 14" fill="#fff" stroke="#000" stroke-width="1.5"/>
+  <!-- Glasses (slightly askew from surprise) -->
+  <circle cx="51" cy="35" r="8" fill="none" stroke="#000" stroke-width="2.5"/>
+  <circle cx="69" cy="35" r="8" fill="none" stroke="#000" stroke-width="2.5"/>
+  <line x1="59" y1="35" x2="61" y2="35" stroke="#000" stroke-width="2.5"/>
+  <line x1="43" y1="35" x2="40" y2="33" stroke="#000" stroke-width="2"/>
+  <line x1="77" y1="35" x2="80" y2="33" stroke="#000" stroke-width="2"/>
+  <!-- Wide eyes behind glasses -->
+  <circle cx="51" cy="36" r="4" fill="#fff" stroke="#000" stroke-width="2"/>
+  <circle cx="51" cy="36" r="2" fill="#000"/>
+  <circle cx="69" cy="36" r="4" fill="#fff" stroke="#000" stroke-width="2"/>
+  <circle cx="69" cy="36" r="2" fill="#000"/>
+  <!-- Raised eyebrows -->
+  <path d="M44 26 Q51 22 58 26" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M62 26 Q69 22 76 26" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Open mouth (surprise) -->
+  <ellipse cx="60" cy="47" rx="6" ry="5" fill="#333" stroke="#000" stroke-width="2"/>
+  <!-- Neck -->
+  <rect x="55" y="52" width="10" height="6" fill="#f5deb3" stroke="#000" stroke-width="2"/>
+  <!-- Body (hunched sweater) -->
+  <path d="M38 58 Q36 62 35 90 L45 92 L60 94 L75 92 L85 90 Q84 62 82 58 Q70 54 60 55 Q50 54 38 58Z" fill="#6b4226" stroke="#000" stroke-width="3"/>
+  <!-- Arms (raised in surprise) -->
+  <path d="M38 62 Q22 58 18 70" fill="none" stroke="#000" stroke-width="3"/>
+  <path d="M82 62 Q98 58 102 70" fill="none" stroke="#000" stroke-width="3"/>
+  <!-- Hands (open, spread fingers) -->
+  <circle cx="17" cy="71" r="6" fill="#f5deb3" stroke="#000" stroke-width="2"/>
+  <circle cx="103" cy="71" r="6" fill="#f5deb3" stroke="#000" stroke-width="2"/>
+  <!-- Pants -->
+  <path d="M42 92 L40 130 L52 130 L60 94 L68 130 L80 130 L78 92Z" fill="#555" stroke="#000" stroke-width="3"/>
+  <!-- Shoes -->
+  <rect x="36" y="128" width="18" height="8" rx="4" fill="#333" stroke="#000" stroke-width="2"/>
+  <rect x="64" y="128" width="18" height="8" rx="4" fill="#333" stroke="#000" stroke-width="2"/>
+</svg>

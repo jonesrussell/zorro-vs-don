@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Sky -->
+  <rect x="0" y="0" width="400" height="160" fill="#87CEEB"/>
+  <!-- Sun -->
+  <circle cx="50" cy="50" r="28" fill="#FFD700"/>
+  <!-- Clouds -->
+  <ellipse cx="180" cy="40" rx="40" ry="14" fill="#FFF"/>
+  <ellipse cx="210" cy="35" rx="28" ry="11" fill="#FFF"/>
+  <ellipse cx="320" cy="55" rx="35" ry="12" fill="#FFF"/>
+  <!-- House wall -->
+  <rect x="0" y="60" width="400" height="140" fill="#f5e6ca"/>
+  <!-- Roof line -->
+  <rect x="0" y="55" width="400" height="10" fill="#8B7355" stroke="#000" stroke-width="1"/>
+  <!-- Garage door -->
+  <rect x="40" y="80" width="150" height="120" fill="#A0A0A0" stroke="#000" stroke-width="2"/>
+  <!-- Garage door panels -->
+  <rect x="45" y="85" width="140" height="25" fill="#B0B0B0" stroke="#000" stroke-width="1"/>
+  <rect x="45" y="115" width="140" height="25" fill="#B0B0B0" stroke="#000" stroke-width="1"/>
+  <rect x="45" y="145" width="140" height="25" fill="#B0B0B0" stroke="#000" stroke-width="1"/>
+  <rect x="45" y="175" width="140" height="20" fill="#B0B0B0" stroke="#000" stroke-width="1"/>
+  <!-- Garage door handle -->
+  <rect x="108" y="170" width="14" height="5" rx="2" fill="#666" stroke="#000" stroke-width="1"/>
+  <!-- Window on house -->
+  <rect x="250" y="90" width="70" height="60" fill="#87CEEB" stroke="#000" stroke-width="2"/>
+  <line x1="285" y1="90" x2="285" y2="150" stroke="#000" stroke-width="2"/>
+  <line x1="250" y1="120" x2="320" y2="120" stroke="#000" stroke-width="2"/>
+  <!-- Driveway / concrete -->
+  <rect x="0" y="200" width="400" height="200" fill="#C0C0C0"/>
+  <!-- Driveway edge -->
+  <rect x="0" y="200" width="400" height="5" fill="#A0A0A0"/>
+  <!-- Concrete cracks/lines -->
+  <line x1="0" y1="280" x2="400" y2="280" stroke="#B0B0B0" stroke-width="2"/>
+  <line x1="0" y1="340" x2="400" y2="340" stroke="#B0B0B0" stroke-width="2"/>
+  <!-- Car body -->
+  <rect x="200" y="270" width="160" height="55" rx="8" fill="#4169E1" stroke="#000" stroke-width="2"/>
+  <!-- Car top/cabin -->
+  <rect x="230" y="240" width="100" height="35" rx="8" fill="#4169E1" stroke="#000" stroke-width="2"/>
+  <!-- Car windows -->
+  <rect x="238" y="247" width="40" height="22" rx="3" fill="#87CEEB" stroke="#000" stroke-width="1"/>
+  <rect x="285" y="247" width="38" height="22" rx="3" fill="#87CEEB" stroke="#000" stroke-width="1"/>
+  <!-- Wheels -->
+  <circle cx="230" cy="328" r="18" fill="#333" stroke="#000" stroke-width="2"/>
+  <circle cx="230" cy="328" r="8" fill="#888"/>
+  <circle cx="335" cy="328" r="18" fill="#333" stroke="#000" stroke-width="2"/>
+  <circle cx="335" cy="328" r="8" fill="#888"/>
+  <!-- Headlight -->
+  <rect x="355" y="282" width="8" height="12" rx="2" fill="#FFD700" stroke="#000" stroke-width="1"/>
+  <!-- Taillight -->
+  <rect x="198" y="282" width="8" height="12" rx="2" fill="#FF4444" stroke="#000" stroke-width="1"/>
+  <!-- Grass strip -->
+  <rect x="0" y="195" width="25" height="205" fill="#4CAF50"/>
+  <rect x="375" y="195" width="25" height="205" fill="#4CAF50"/>
+</svg>

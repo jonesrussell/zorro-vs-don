@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Dashboard\SaveBuilderRequest;
 use App\Models\Asset;
 use App\Models\Character;
 use App\Models\Comic;
@@ -16,7 +17,10 @@ class BuilderController extends Controller
 {
     public function show(Comic $comic): Response
     {
-        $assets = Asset::with('tags', 'character')->get();
+        $assets = Asset::with('tags', 'character')
+            ->orderBy('category')
+            ->orderBy('name')
+            ->get();
         $characters = Character::all();
 
         return Inertia::render('dashboard/builder/Show', [
@@ -26,15 +30,10 @@ class BuilderController extends Controller
         ]);
     }
 
-    public function save(Request $request, Comic $comic): JsonResponse
+    public function save(SaveBuilderRequest $request, Comic $comic): JsonResponse
     {
-        $validated = $request->validate([
-            'project_data' => ['required', 'array'],
-            'project_data.panels' => ['required', 'array'],
-        ]);
-
         $comic->update([
-            'project_data' => $validated['project_data'],
+            'project_data' => $request->validated()['project_data'],
         ]);
 
         return response()->json(['success' => true]);

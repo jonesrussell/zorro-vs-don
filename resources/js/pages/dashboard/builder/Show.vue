@@ -4,13 +4,27 @@ import { ref, computed } from 'vue';
 import BuilderAssetsPanel from '@/components/builder/BuilderAssetsPanel.vue';
 import BuilderCanvas from '@/components/builder/BuilderCanvas.vue';
 import BuilderLayersPanel from '@/components/builder/BuilderLayersPanel.vue';
+import BuilderPropertiesPanel from '@/components/builder/BuilderPropertiesPanel.vue';
+import BuilderToolbar from '@/components/builder/BuilderToolbar.vue';
 import PublishModal from '@/components/builder/PublishModal.vue';
 import { Button } from '@/components/ui/button';
+import { useBuilderClipboard } from '@/composables/useBuilderClipboard';
+import { useBuilderHistory } from '@/composables/useBuilderHistory';
+import {
+    useBuilderKeyboard,
+    type BuilderTool,
+} from '@/composables/useBuilderKeyboard';
 import { useBuilderState } from '@/composables/useBuilderState';
+import type { BuilderLayer, LayerUpdates } from '@/composables/useBuilderState';
+import { useBuilderViewport } from '@/composables/useBuilderViewport';
 import {
     save as saveRoute,
     publish as publishRoute,
 } from '@/routes/dashboard/builder';
+
+// Canvas dimensions matching BuilderCanvas constants
+const CANVAS_WIDTH = 6 * 2 + 400 * 3 + 8 * 2; // 1228
+const CANVAS_HEIGHT = 6 * 2 + 400; // 412
 
 interface Comic {
     id: number;
@@ -25,6 +39,7 @@ interface Asset {
     id: number;
     name: string;
     file_path: string;
+    category?: string;
     character_id?: number | null;
     character?: { id: number; name: string; color: string } | null;
 }
@@ -44,13 +59,36 @@ const props = defineProps<{
 const {
     projectData,
     addLayer,
+    addTextLayer,
+    addBackgroundLayer,
     updateLayerById,
     removeLayer,
+    duplicateLayer,
+    getLayerById,
     reorderLayer,
     setLayerVisibility,
 } = useBuilderState(props.comic.project_data);
 
+const { canUndo, canRedo, snapshot, undo, redo } =
+    useBuilderHistory(projectData);
+
+const {
+    containerRef,
+    stageConfig,
+    zoomPercent,
+    fitToView,
+    zoomIn,
+    zoomOut,
+    handleWheel,
+    startPan,
+    movePan,
+    endPan,
+    screenToCanvas,
+    isPanning,
+} = useBuilderViewport(CANVAS_WIDTH, CANVAS_HEIGHT);
+
 const selectedLayer = ref<{ panelIndex: number; layerId: string } | null>(null);
+const activeTool = ref<BuilderTool>('select');
 const saveMessage = ref('');
 const saveError = ref('');
 const publishModalOpen = ref(false);
@@ -58,6 +96,181 @@ const saving = ref(false);
 const publishing = ref(false);
 const rendering = ref(false);
 const canvasRef = ref<InstanceType<typeof BuilderCanvas> | null>(null);
+
+// Selected layer object for properties panel
+const selectedLayerObj = computed<BuilderLayer | null>(() => {
+    if (!selectedLayer.value) return null;
+    return (
+        getLayerById(
+            selectedLayer.value.panelIndex,
+            selectedLayer.value.layerId,
+        ) ?? null
+    );
+});
+
+// Clipboard
+function addLayerFromClipboard(panelIndex: number, layer: BuilderLayer): void {
+    snapshot();
+    const panel = projectData.value.panels[panelIndex];
+    if (!panel) return;
+    const maxZ = panel.layers.length
+        ? Math.max(...panel.layers.map((l) => l.zIndex)) + 1
+        : 0;
+    const newLayer = {
+        ...layer,
+        layerId: crypto.randomUUID?.() ?? `layer-${Date.now()}`,
+        zIndex: maxZ,
+    };
+    panel.layers.push(newLayer);
+    selectedLayer.value = { panelIndex, layerId: newLayer.layerId };
+}
+
+const { copy, paste } = useBuilderClipboard(projectData, addLayerFromClipboard);
+
+// Wrapped mutations that snapshot before changes
+function wrappedAddLayer(
+    panelIndex: number,
+    assetId: number,
+    x: number,
+    y: number,
+) {
+    snapshot();
+    const layer = addLayer(panelIndex, assetId, x, y);
+    selectedLayer.value = { panelIndex, layerId: layer.layerId };
+}
+
+function wrappedAddTextLayer(panelIndex: number, x: number, y: number) {
+    snapshot();
+    const layer = addTextLayer(panelIndex, x, y);
+    selectedLayer.value = { panelIndex, layerId: layer.layerId };
+    activeTool.value = 'select';
+}
+
+function wrappedAddBackgroundLayer(panelIndex: number, assetId: number) {
+    snapshot();
+    addBackgroundLayer(panelIndex, assetId);
+}
+
+function wrappedUpdateLayer(
+    panelIndex: number,
+    layerId: string,
+    updates: LayerUpdates,
+) {
+    snapshot();
+    updateLayerById(panelIndex, layerId, updates);
+}
+
+function wrappedRemoveLayer(panelIndex: number, layerId: string) {
+    snapshot();
+    removeLayer(panelIndex, layerId);
+    if (
+        selectedLayer.value?.panelIndex === panelIndex &&
+        selectedLayer.value?.layerId === layerId
+    ) {
+        selectedLayer.value = null;
+    }
+}
+
+function wrappedReorderLayer(
+    panelIndex: number,
+    layerId: string,
+    direction: 'up' | 'down',
+) {
+    snapshot();
+    reorderLayer(panelIndex, layerId, direction);
+}
+
+function wrappedSetLayerVisibility(
+    panelIndex: number,
+    layerId: string,
+    visible: boolean,
+) {
+    snapshot();
+    setLayerVisibility(panelIndex, layerId, visible);
+}
+
+// Properties panel handler
+function handlePropertyUpdate(updates: LayerUpdates) {
+    if (!selectedLayer.value) return;
+    wrappedUpdateLayer(
+        selectedLayer.value.panelIndex,
+        selectedLayer.value.layerId,
+        updates,
+    );
+}
+
+// Keyboard actions
+const { spaceHeld } = useBuilderKeyboard(
+    {
+        undo,
+        redo,
+        deleteSelected: () => {
+            if (!selectedLayer.value) return;
+            wrappedRemoveLayer(
+                selectedLayer.value.panelIndex,
+                selectedLayer.value.layerId,
+            );
+        },
+        duplicateSelected: () => {
+            if (!selectedLayer.value) return;
+            snapshot();
+            const newLayer = duplicateLayer(
+                selectedLayer.value.panelIndex,
+                selectedLayer.value.layerId,
+            );
+            if (newLayer) {
+                selectedLayer.value = {
+                    panelIndex: selectedLayer.value.panelIndex,
+                    layerId: newLayer.layerId,
+                };
+            }
+        },
+        copySelected: () => {
+            if (!selectedLayer.value) return;
+            copy(selectedLayer.value.panelIndex, selectedLayer.value.layerId);
+        },
+        pasteToPanel: () => {
+            const panelIndex = selectedLayer.value?.panelIndex ?? 0;
+            paste(panelIndex);
+        },
+        nudge: (dx: number, dy: number) => {
+            if (!selectedLayer.value) return;
+            const layer = getLayerById(
+                selectedLayer.value.panelIndex,
+                selectedLayer.value.layerId,
+            );
+            if (!layer) return;
+            wrappedUpdateLayer(
+                selectedLayer.value.panelIndex,
+                selectedLayer.value.layerId,
+                { x: layer.x + dx, y: layer.y + dy },
+            );
+        },
+    },
+    activeTool,
+);
+
+// Pan/zoom event handlers for the canvas container
+function handleCanvasWheel(e: WheelEvent) {
+    handleWheel(e);
+}
+
+function handleCanvasMouseDown(e: MouseEvent) {
+    if (spaceHeld.value || e.button === 1) {
+        e.preventDefault();
+        startPan(e);
+    }
+}
+
+function handleCanvasMouseMove(e: MouseEvent) {
+    if (isPanning.value) {
+        movePan(e);
+    }
+}
+
+function handleCanvasMouseUp() {
+    endPan();
+}
 
 function getCsrfToken(): string {
     const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
@@ -181,6 +394,7 @@ const assetsForCanvas = computed(() =>
         id: a.id,
         name: a.name,
         file_path: a.file_path,
+        category: a.category,
     })),
 );
 </script>
@@ -238,28 +452,64 @@ const assetsForCanvas = computed(() =>
         <div class="flex flex-1 overflow-hidden">
             <BuilderAssetsPanel :assets="assets" :characters="characters" />
 
-            <main class="min-w-0 flex-1">
-                <BuilderCanvas
-                    ref="canvasRef"
+            <main class="flex min-w-0 flex-1 flex-col">
+                <BuilderToolbar
+                    :active-tool="activeTool"
+                    :zoom-percent="zoomPercent"
+                    :can-undo="canUndo"
+                    :can-redo="canRedo"
+                    @update:active-tool="activeTool = $event"
+                    @zoom-in="zoomIn"
+                    @zoom-out="zoomOut"
+                    @fit-to-view="fitToView"
+                    @undo="undo"
+                    @redo="redo"
+                />
+
+                <div
+                    ref="containerRef"
+                    class="flex-1 overflow-hidden bg-muted/30"
+                    @wheel="handleCanvasWheel"
+                    @mousedown="handleCanvasMouseDown"
+                    @mousemove="handleCanvasMouseMove"
+                    @mouseup="handleCanvasMouseUp"
+                    @mouseleave="handleCanvasMouseUp"
+                >
+                    <BuilderCanvas
+                        ref="canvasRef"
+                        :project-data="projectData"
+                        :assets="assetsForCanvas"
+                        :selected-layer="selectedLayer"
+                        :active-tool="activeTool"
+                        :stage-config="stageConfig"
+                        :space-held="spaceHeld"
+                        :on-add-layer="wrappedAddLayer"
+                        :on-add-background-layer="wrappedAddBackgroundLayer"
+                        :on-add-text-layer="wrappedAddTextLayer"
+                        :on-update-layer="wrappedUpdateLayer"
+                        :on-remove-layer="wrappedRemoveLayer"
+                        :screen-to-canvas="screenToCanvas"
+                        @update:selected-layer="selectedLayer = $event"
+                    />
+                </div>
+            </main>
+
+            <aside class="flex w-72 flex-col border-l bg-background">
+                <BuilderPropertiesPanel
+                    :layer="selectedLayerObj"
+                    @update-property="handlePropertyUpdate"
+                />
+
+                <BuilderLayersPanel
                     :project-data="projectData"
                     :assets="assetsForCanvas"
                     :selected-layer="selectedLayer"
-                    :on-add-layer="addLayer"
-                    :on-update-layer="updateLayerById"
-                    :on-remove-layer="removeLayer"
+                    :on-reorder="wrappedReorderLayer"
+                    :on-toggle-visibility="wrappedSetLayerVisibility"
+                    :on-delete="wrappedRemoveLayer"
                     @update:selected-layer="selectedLayer = $event"
                 />
-            </main>
-
-            <BuilderLayersPanel
-                :project-data="projectData"
-                :assets="assetsForCanvas"
-                :selected-layer="selectedLayer"
-                :on-reorder="reorderLayer"
-                :on-toggle-visibility="setLayerVisibility"
-                :on-delete="removeLayer"
-                @update:selected-layer="selectedLayer = $event"
-            />
+            </aside>
         </div>
     </div>
 

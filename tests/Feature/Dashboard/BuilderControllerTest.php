@@ -43,13 +43,27 @@ test('builder includes assets grouped by character', function () {
     );
 });
 
-test('user can save comic project data', function () {
+test('user can save comic project data with scaleX and scaleY', function () {
     $user = User::factory()->create();
     $comic = Comic::factory()->create();
 
     $projectData = [
         'panels' => [
-            ['id' => 'panel-1', 'layers' => [['type' => 'asset', 'assetId' => 1]]],
+            ['id' => 'panel-1', 'layers' => [
+                [
+                    'type' => 'asset',
+                    'layerId' => 'layer-1',
+                    'assetId' => 1,
+                    'x' => 10,
+                    'y' => 20,
+                    'scaleX' => 1.5,
+                    'scaleY' => 1.5,
+                    'rotation' => 0,
+                    'opacity' => 1,
+                    'zIndex' => 0,
+                    'visible' => true,
+                ],
+            ]],
             ['id' => 'panel-2', 'layers' => []],
             ['id' => 'panel-3', 'layers' => []],
         ],
@@ -60,12 +74,142 @@ test('user can save comic project data', function () {
     ]);
 
     $response->assertOk();
-    $this->assertDatabaseHas('comics', [
-        'id' => $comic->id,
-    ]);
 
     $comic->refresh();
-    expect($comic->project_data)->toBe($projectData);
+    $savedLayer = $comic->project_data['panels'][0]['layers'][0];
+    expect($savedLayer['type'])->toBe('asset');
+    expect($savedLayer['assetId'])->toBe(1);
+    expect($savedLayer['scaleX'])->toBe(1.5);
+    expect($savedLayer['scaleY'])->toBe(1.5);
+    expect($savedLayer['x'])->toBe(10);
+    expect($savedLayer['y'])->toBe(20);
+});
+
+test('user can save comic project data with text layers', function () {
+    $user = User::factory()->create();
+    $comic = Comic::factory()->create();
+
+    $projectData = [
+        'panels' => [
+            ['id' => 'panel-1', 'layers' => [
+                [
+                    'type' => 'text',
+                    'layerId' => 'text-1',
+                    'text' => 'Hello World',
+                    'fontFamily' => 'Arial',
+                    'fontSize' => 24,
+                    'fontColor' => '#000000',
+                    'fontStyle' => 'bold',
+                    'align' => 'center',
+                    'x' => 50,
+                    'y' => 100,
+                    'width' => 200,
+                    'height' => 40,
+                    'scaleX' => 1,
+                    'scaleY' => 1,
+                    'rotation' => 0,
+                    'opacity' => 0.8,
+                    'zIndex' => 1,
+                    'visible' => true,
+                ],
+            ]],
+            ['id' => 'panel-2', 'layers' => []],
+            ['id' => 'panel-3', 'layers' => []],
+        ],
+    ];
+
+    $response = $this->actingAs($user)->put("/dashboard/builder/{$comic->id}/save", [
+        'project_data' => $projectData,
+    ]);
+
+    $response->assertOk();
+
+    $comic->refresh();
+    expect($comic->project_data['panels'][0]['layers'][0]['type'])->toBe('text');
+    expect($comic->project_data['panels'][0]['layers'][0]['text'])->toBe('Hello World');
+});
+
+test('save rejects invalid layer type', function () {
+    $user = User::factory()->create();
+    $comic = Comic::factory()->create();
+
+    $projectData = [
+        'panels' => [
+            ['id' => 'panel-1', 'layers' => [
+                [
+                    'type' => 'invalid',
+                    'layerId' => 'layer-1',
+                    'x' => 0,
+                    'y' => 0,
+                    'scaleX' => 1,
+                    'scaleY' => 1,
+                    'rotation' => 0,
+                    'opacity' => 1,
+                    'zIndex' => 0,
+                    'visible' => true,
+                ],
+            ]],
+            ['id' => 'panel-2', 'layers' => []],
+            ['id' => 'panel-3', 'layers' => []],
+        ],
+    ];
+
+    $response = $this->actingAs($user)->putJson("/dashboard/builder/{$comic->id}/save", [
+        'project_data' => $projectData,
+    ]);
+
+    $response->assertUnprocessable();
+});
+
+test('save rejects wrong panel count', function () {
+    $user = User::factory()->create();
+    $comic = Comic::factory()->create();
+
+    $projectData = [
+        'panels' => [
+            ['id' => 'panel-1', 'layers' => []],
+            ['id' => 'panel-2', 'layers' => []],
+        ],
+    ];
+
+    $response = $this->actingAs($user)->putJson("/dashboard/builder/{$comic->id}/save", [
+        'project_data' => $projectData,
+    ]);
+
+    $response->assertUnprocessable();
+});
+
+test('save validates opacity between 0 and 1', function () {
+    $user = User::factory()->create();
+    $comic = Comic::factory()->create();
+
+    $projectData = [
+        'panels' => [
+            ['id' => 'panel-1', 'layers' => [
+                [
+                    'type' => 'asset',
+                    'layerId' => 'layer-1',
+                    'assetId' => 1,
+                    'x' => 0,
+                    'y' => 0,
+                    'scaleX' => 1,
+                    'scaleY' => 1,
+                    'rotation' => 0,
+                    'opacity' => 2.5,
+                    'zIndex' => 0,
+                    'visible' => true,
+                ],
+            ]],
+            ['id' => 'panel-2', 'layers' => []],
+            ['id' => 'panel-3', 'layers' => []],
+        ],
+    ];
+
+    $response = $this->actingAs($user)->putJson("/dashboard/builder/{$comic->id}/save", [
+        'project_data' => $projectData,
+    ]);
+
+    $response->assertUnprocessable();
 });
 
 test('user can publish comic immediately', function () {

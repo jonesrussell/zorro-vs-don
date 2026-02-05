@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Sky -->
+  <rect x="0" y="0" width="400" height="260" fill="#87CEEB"/>
+  <!-- Sun -->
+  <circle cx="320" cy="55" r="30" fill="#FFD700"/>
+  <!-- Clouds -->
+  <ellipse cx="80" cy="45" rx="45" ry="15" fill="#FFF"/>
+  <ellipse cx="110" cy="40" rx="30" ry="12" fill="#FFF"/>
+  <ellipse cx="220" cy="70" rx="35" ry="12" fill="#FFF"/>
+  <ellipse cx="250" cy="65" rx="25" ry="10" fill="#FFF"/>
+  <!-- Grass -->
+  <rect x="0" y="260" width="400" height="140" fill="#4CAF50"/>
+  <!-- Grass highlight -->
+  <rect x="0" y="260" width="400" height="10" fill="#43A047"/>
+  <!-- Tree trunk -->
+  <rect x="55" y="160" width="30" height="100" fill="#8B4513" stroke="#000" stroke-width="2"/>
+  <!-- Tree canopy -->
+  <circle cx="70" cy="130" r="50" fill="#2E7D32" stroke="#000" stroke-width="2"/>
+  <circle cx="40" cy="145" r="35" fill="#388E3C" stroke="#000" stroke-width="2"/>
+  <circle cx="100" cy="145" r="35" fill="#388E3C" stroke="#000" stroke-width="2"/>
+  <circle cx="70" cy="100" r="35" fill="#43A047" stroke="#000" stroke-width="2"/>
+  <!-- Fence -->
+  <rect x="150" y="220" width="250" height="6" fill="#DEB887" stroke="#000" stroke-width="1"/>
+  <rect x="150" y="245" width="250" height="6" fill="#DEB887" stroke="#000" stroke-width="1"/>
+  <!-- Fence posts -->
+  <rect x="155" y="205" width="8" height="55" fill="#DEB887" stroke="#000" stroke-width="1"/>
+  <rect x="205" y="205" width="8" height="55" fill="#DEB887" stroke="#000" stroke-width="1"/>
+  <rect x="255" y="205" width="8" height="55" fill="#DEB887" stroke="#000" stroke-width="1"/>
+  <rect x="305" y="205" width="8" height="55" fill="#DEB887" stroke="#000" stroke-width="1"/>
+  <rect x="355" y="205" width="8" height="55" fill="#DEB887" stroke="#000" stroke-width="1"/>
+  <!-- Small bush near fence -->
+  <ellipse cx="180" cy="265" rx="20" ry="12" fill="#3CB371" stroke="#000" stroke-width="1"/>
+  <ellipse cx="280" cy="268" rx="18" ry="10" fill="#3CB371" stroke="#000" stroke-width="1"/>
+  <!-- Grass tufts -->
+  <path d="M200 340 L205 320 L210 340" fill="none" stroke="#388E3C" stroke-width="2"/>
+  <path d="M300 360 L305 340 L310 360" fill="none" stroke="#388E3C" stroke-width="2"/>
+  <path d="M120 350 L125 330 L130 350" fill="none" stroke="#388E3C" stroke-width="2"/>
+  <path d="M350 330 L355 310 L360 330" fill="none" stroke="#388E3C" stroke-width="2"/>
+  <!-- Distant horizon hills -->
+  <ellipse cx="300" cy="260" rx="100" ry="15" fill="#66BB6A"/>
+  <ellipse cx="400" cy="260" rx="80" ry="12" fill="#66BB6A"/>
+</svg>

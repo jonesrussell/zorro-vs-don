@@ -4,18 +4,27 @@ namespace Database\Seeders;
 
 use App\Enums\AssetCategory;
 use App\Models\Asset;
+use App\Models\Character;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
 
 class AssetSeeder extends Seeder
 {
     /**
-     * Seed system SVG assets (bubbles, effects, placeholder character).
-     * Copies SVGs from resources/svg/system to storage and creates Asset records.
+     * Seed system SVG assets (bubbles, effects, characters, backgrounds).
+     * Copies SVGs from resources/svg/ to storage and creates Asset records.
      */
     public function run(): void
     {
         $disk = Storage::disk('public');
+
+        $this->seedSystemAssets($disk);
+        $this->seedCharacterAssets($disk);
+        $this->seedBackgroundAssets($disk);
+    }
+
+    private function seedSystemAssets(\Illuminate\Contracts\Filesystem\Filesystem $disk): void
+    {
         $sourceDir = resource_path('svg/system');
 
         if (! is_dir($sourceDir)) {
@@ -49,6 +58,89 @@ class AssetSeeder extends Seeder
 
         foreach ($characters as $file => $name) {
             $this->seedAsset($sourceDir, $file, $name, AssetCategory::Character, $disk);
+        }
+    }
+
+    private function seedCharacterAssets(\Illuminate\Contracts\Filesystem\Filesystem $disk): void
+    {
+        $baseDir = resource_path('svg/characters');
+
+        if (! is_dir($baseDir)) {
+            return;
+        }
+
+        $characterDirs = [
+            'zorro' => 'Zorro',
+            'don' => 'Don',
+            'dara' => 'Dara',
+        ];
+
+        foreach ($characterDirs as $dirName => $characterName) {
+            $character = Character::where('name', $characterName)->first();
+
+            if (! $character) {
+                continue;
+            }
+
+            $dirPath = "{$baseDir}/{$dirName}";
+
+            if (! is_dir($dirPath)) {
+                continue;
+            }
+
+            $files = glob("{$dirPath}/*.svg");
+
+            foreach ($files as $filePath) {
+                $fileName = basename($filePath);
+                $poseName = ucfirst(str_replace(['.svg', '-'], ['', ' '], $fileName));
+                $name = "{$characterName} - {$poseName}";
+                $storagePath = "assets/characters/{$dirName}/{$fileName}";
+
+                $disk->put($storagePath, file_get_contents($filePath));
+
+                Asset::updateOrCreate(
+                    ['file_path' => $storagePath],
+                    [
+                        'name' => $name,
+                        'category' => AssetCategory::Character,
+                        'character_id' => $character->id,
+                        'thumbnail_path' => null,
+                        'metadata' => ['pose' => str_replace('.svg', '', $fileName)],
+                        'is_system' => true,
+                    ]
+                );
+            }
+        }
+    }
+
+    private function seedBackgroundAssets(\Illuminate\Contracts\Filesystem\Filesystem $disk): void
+    {
+        $sourceDir = resource_path('svg/backgrounds');
+
+        if (! is_dir($sourceDir)) {
+            return;
+        }
+
+        $files = glob("{$sourceDir}/*.svg");
+
+        foreach ($files as $filePath) {
+            $fileName = basename($filePath);
+            $name = ucfirst(str_replace(['.svg', '-'], ['', ' '], $fileName));
+            $storagePath = "assets/backgrounds/{$fileName}";
+
+            $disk->put($storagePath, file_get_contents($filePath));
+
+            Asset::updateOrCreate(
+                ['file_path' => $storagePath],
+                [
+                    'name' => $name,
+                    'category' => AssetCategory::Background,
+                    'character_id' => null,
+                    'thumbnail_path' => null,
+                    'metadata' => [],
+                    'is_system' => true,
+                ]
+            );
         }
     }
 

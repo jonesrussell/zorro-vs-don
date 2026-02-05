@@ -1,16 +1,41 @@
 import { ref, type Ref } from 'vue';
 
-export interface BuilderLayer {
+export interface BuilderAssetLayer {
     layerId: string;
     type: 'asset';
     assetId: number;
     x: number;
     y: number;
-    scale: number;
+    scaleX: number;
+    scaleY: number;
     rotation: number;
+    opacity: number;
     zIndex: number;
     visible: boolean;
 }
+
+export interface BuilderTextLayer {
+    layerId: string;
+    type: 'text';
+    text: string;
+    fontFamily: string;
+    fontSize: number;
+    fontColor: string;
+    fontStyle: string;
+    align: 'left' | 'center' | 'right';
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    scaleX: number;
+    scaleY: number;
+    rotation: number;
+    opacity: number;
+    zIndex: number;
+    visible: boolean;
+}
+
+export type BuilderLayer = BuilderAssetLayer | BuilderTextLayer;
 
 export interface BuilderPanel {
     id: 'panel-1' | 'panel-2' | 'panel-3';
@@ -30,16 +55,45 @@ function uuid(): string {
 
 function ensureLayerShape(layer: unknown): BuilderLayer {
     const l = layer as Record<string, unknown>;
-    return {
+    const type = l.type === 'text' ? 'text' : 'asset';
+
+    // Backward compatibility: migrate single `scale` to `scaleX`/`scaleY`
+    const scaleX = Number(l.scaleX ?? l.scale ?? 1);
+    const scaleY = Number(l.scaleY ?? l.scale ?? 1);
+
+    const base = {
         layerId: (l.layerId as string) ?? uuid(),
-        type: 'asset',
-        assetId: Number(l.assetId),
         x: Number(l.x ?? 0),
         y: Number(l.y ?? 0),
-        scale: Number(l.scale ?? 1),
+        scaleX,
+        scaleY,
         rotation: Number(l.rotation ?? 0),
+        opacity: Number(l.opacity ?? 1),
         zIndex: Number(l.zIndex ?? 0),
         visible: l.visible !== false,
+    };
+
+    if (type === 'text') {
+        return {
+            ...base,
+            type: 'text',
+            text: (l.text as string) ?? '',
+            fontFamily: (l.fontFamily as string) ?? 'Arial',
+            fontSize: Number(l.fontSize ?? 24),
+            fontColor: (l.fontColor as string) ?? '#000000',
+            fontStyle: (l.fontStyle as string) ?? 'normal',
+            align: ['left', 'center', 'right'].includes(l.align as string)
+                ? (l.align as 'left' | 'center' | 'right')
+                : 'left',
+            width: Number(l.width ?? 200),
+            height: Number(l.height ?? 40),
+        };
+    }
+
+    return {
+        ...base,
+        type: 'asset',
+        assetId: Number(l.assetId),
     };
 }
 
@@ -70,6 +124,28 @@ function ensurePanelsShape(
     };
 }
 
+export type LayerUpdates = Partial<
+    Pick<
+        BuilderAssetLayer & BuilderTextLayer,
+        | 'x'
+        | 'y'
+        | 'scaleX'
+        | 'scaleY'
+        | 'rotation'
+        | 'opacity'
+        | 'zIndex'
+        | 'visible'
+        | 'text'
+        | 'fontFamily'
+        | 'fontSize'
+        | 'fontColor'
+        | 'fontStyle'
+        | 'align'
+        | 'width'
+        | 'height'
+    >
+>;
+
 export function useBuilderState(
     initialProjectData:
         | BuilderProjectData
@@ -92,18 +168,20 @@ export function useBuilderState(
         assetId: number,
         x: number,
         y: number,
-    ): BuilderLayer {
+    ): BuilderAssetLayer {
         const panel = projectData.value.panels[panelIndex];
         if (!panel) throw new Error(`Invalid panel index: ${panelIndex}`);
         const zIndex = getNextZIndex(panelIndex);
-        const layer: BuilderLayer = {
+        const layer: BuilderAssetLayer = {
             layerId: uuid(),
             type: 'asset',
             assetId,
             x,
             y,
-            scale: 1,
+            scaleX: 1,
+            scaleY: 1,
             rotation: 0,
+            opacity: 1,
             zIndex,
             visible: true,
         };
@@ -111,15 +189,70 @@ export function useBuilderState(
         return layer;
     }
 
+    function addTextLayer(
+        panelIndex: number,
+        x: number,
+        y: number,
+    ): BuilderTextLayer {
+        const panel = projectData.value.panels[panelIndex];
+        if (!panel) throw new Error(`Invalid panel index: ${panelIndex}`);
+        const zIndex = getNextZIndex(panelIndex);
+        const layer: BuilderTextLayer = {
+            layerId: uuid(),
+            type: 'text',
+            text: 'Text',
+            fontFamily: 'Arial',
+            fontSize: 24,
+            fontColor: '#000000',
+            fontStyle: 'normal',
+            align: 'left',
+            x,
+            y,
+            width: 200,
+            height: 40,
+            scaleX: 1,
+            scaleY: 1,
+            rotation: 0,
+            opacity: 1,
+            zIndex,
+            visible: true,
+        };
+        panel.layers.push(layer);
+        return layer;
+    }
+
+    function addBackgroundLayer(
+        panelIndex: number,
+        assetId: number,
+    ): BuilderAssetLayer {
+        const panel = projectData.value.panels[panelIndex];
+        if (!panel) throw new Error(`Invalid panel index: ${panelIndex}`);
+        // Remove any existing background (zIndex 0 asset layers at position 0,0)
+        panel.layers = panel.layers.filter(
+            (l) =>
+                l.zIndex !== 0 || l.type !== 'asset' || l.x !== 0 || l.y !== 0,
+        );
+        const layer: BuilderAssetLayer = {
+            layerId: uuid(),
+            type: 'asset',
+            assetId,
+            x: 0,
+            y: 0,
+            scaleX: 1,
+            scaleY: 1,
+            rotation: 0,
+            opacity: 1,
+            zIndex: 0,
+            visible: true,
+        };
+        panel.layers.unshift(layer);
+        return layer;
+    }
+
     function updateLayer(
         panelIndex: number,
         layerIndex: number,
-        updates: Partial<
-            Pick<
-                BuilderLayer,
-                'x' | 'y' | 'scale' | 'rotation' | 'zIndex' | 'visible'
-            >
-        >,
+        updates: LayerUpdates,
     ): void {
         const panel = projectData.value.panels[panelIndex];
         const layer = panel?.layers[layerIndex];
@@ -133,15 +266,19 @@ export function useBuilderState(
         return panel.layers.findIndex((l) => l.layerId === layerId);
     }
 
+    function getLayerById(
+        panelIndex: number,
+        layerId: string,
+    ): BuilderLayer | undefined {
+        const panel = projectData.value.panels[panelIndex];
+        if (!panel) return undefined;
+        return panel.layers.find((l) => l.layerId === layerId);
+    }
+
     function updateLayerById(
         panelIndex: number,
         layerId: string,
-        updates: Partial<
-            Pick<
-                BuilderLayer,
-                'x' | 'y' | 'scale' | 'rotation' | 'zIndex' | 'visible'
-            >
-        >,
+        updates: LayerUpdates,
     ): void {
         const idx = findLayerIndex(panelIndex, layerId);
         if (idx >= 0) updateLayer(panelIndex, idx, updates);
@@ -152,6 +289,26 @@ export function useBuilderState(
         if (!panel) return;
         const i = panel.layers.findIndex((l) => l.layerId === layerId);
         if (i >= 0) panel.layers.splice(i, 1);
+    }
+
+    function duplicateLayer(
+        panelIndex: number,
+        layerId: string,
+    ): BuilderLayer | null {
+        const panel = projectData.value.panels[panelIndex];
+        if (!panel) return null;
+        const source = panel.layers.find((l) => l.layerId === layerId);
+        if (!source) return null;
+        const zIndex = getNextZIndex(panelIndex);
+        const clone: BuilderLayer = {
+            ...JSON.parse(JSON.stringify(source)),
+            layerId: uuid(),
+            x: source.x + 20,
+            y: source.y + 20,
+            zIndex,
+        };
+        panel.layers.push(clone);
+        return clone;
     }
 
     function reorderLayer(
@@ -182,9 +339,13 @@ export function useBuilderState(
     return {
         projectData,
         addLayer,
+        addTextLayer,
+        addBackgroundLayer,
         updateLayer,
         updateLayerById,
         removeLayer,
+        duplicateLayer,
+        getLayerById,
         reorderLayer,
         setLayerVisibility,
         findLayerIndex,

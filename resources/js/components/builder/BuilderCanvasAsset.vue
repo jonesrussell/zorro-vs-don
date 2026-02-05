@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ref, watch, onMounted } from 'vue';
 import { useImage } from 'vue-konva';
-import type { BuilderLayer } from '@/composables/useBuilderState';
+import type { BuilderAssetLayer } from '@/composables/useBuilderState';
 
 const props = defineProps<{
-    layer: BuilderLayer;
+    layer: BuilderAssetLayer;
     asset: { id: number; name: string; file_path: string };
     isSelected: boolean;
 }>();
@@ -33,9 +33,10 @@ const imageConfig = ref({
     y: props.layer.y,
     width: 100,
     height: 100,
-    scaleX: props.layer.scale,
-    scaleY: props.layer.scale,
+    scaleX: props.layer.scaleX,
+    scaleY: props.layer.scaleY,
     rotation: props.layer.rotation,
+    opacity: props.layer.opacity,
     draggable: true,
     listening: true,
     layerId: props.layer.layerId,
@@ -46,9 +47,10 @@ watch(
     (layer) => {
         imageConfig.value.x = layer.x;
         imageConfig.value.y = layer.y;
-        imageConfig.value.scaleX = layer.scale;
-        imageConfig.value.scaleY = layer.scale;
+        imageConfig.value.scaleX = layer.scaleX;
+        imageConfig.value.scaleY = layer.scaleY;
         imageConfig.value.rotation = layer.rotation;
+        imageConfig.value.opacity = layer.opacity;
         imageConfig.value.layerId = layer.layerId;
     },
     { deep: true },

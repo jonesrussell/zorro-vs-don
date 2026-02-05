@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Walls -->
+  <rect x="0" y="0" width="400" height="280" fill="#e8f4f8"/>
+  <!-- Floor tiles -->
+  <rect x="0" y="280" width="400" height="120" fill="#E0E0E0"/>
+  <line x1="0" y1="320" x2="400" y2="320" stroke="#CCC" stroke-width="1"/>
+  <line x1="0" y1="360" x2="400" y2="360" stroke="#CCC" stroke-width="1"/>
+  <line x1="80" y1="280" x2="80" y2="400" stroke="#CCC" stroke-width="1"/>
+  <line x1="160" y1="280" x2="160" y2="400" stroke="#CCC" stroke-width="1"/>
+  <line x1="240" y1="280" x2="240" y2="400" stroke="#CCC" stroke-width="1"/>
+  <line x1="320" y1="280" x2="320" y2="400" stroke="#CCC" stroke-width="1"/>
+  <!-- Wall tiles -->
+  <rect x="0" y="140" width="400" height="140" fill="#F5F5F5" stroke="#EEE" stroke-width="1"/>
+  <line x1="0" y1="175" x2="400" y2="175" stroke="#E8E8E8" stroke-width="1"/>
+  <line x1="0" y1="210" x2="400" y2="210" stroke="#E8E8E8" stroke-width="1"/>
+  <line x1="0" y1="245" x2="400" y2="245" stroke="#E8E8E8" stroke-width="1"/>
+  <line x1="50" y1="140" x2="50" y2="280" stroke="#E8E8E8" stroke-width="1"/>
+  <line x1="100" y1="140" x2="100" y2="280" stroke="#E8E8E8" stroke-width="1"/>
+  <line x1="150" y1="140" x2="150" y2="280" stroke="#E8E8E8" stroke-width="1"/>
+  <line x1="200" y1="140" x2="200" y2="280" stroke="#E8E8E8" stroke-width="1"/>
+  <line x1="250" y1="140" x2="250" y2="280" stroke="#E8E8E8" stroke-width="1"/>
+  <line x1="300" y1="140" x2="300" y2="280" stroke="#E8E8E8" stroke-width="1"/>
+  <line x1="350" y1="140" x2="350" y2="280" stroke="#E8E8E8" stroke-width="1"/>
+  <!-- Toilet tank -->
+  <rect x="30" y="200" width="55" height="40" rx="5" fill="#FFF" stroke="#000" stroke-width="2"/>
+  <!-- Toilet bowl -->
+  <rect x="25" y="240" width="65" height="40" rx="15" fill="#FFF" stroke="#000" stroke-width="2"/>
+  <!-- Toilet handle -->
+  <rect x="70" y="210" width="12" height="5" rx="2" fill="#C0C0C0" stroke="#000" stroke-width="1"/>
+  <!-- Sink vanity -->
+  <rect x="160" y="210" width="100" height="70" rx="3" fill="#6B5B45" stroke="#000" stroke-width="2"/>
+  <!-- Sink basin -->
+  <rect x="175" y="205" width="70" height="15" rx="5" fill="#FFF" stroke="#000" stroke-width="2"/>
+  <!-- Faucet -->
+  <rect x="206" y="185" width="8" height="22" fill="#C0C0C0" stroke="#000" stroke-width="1"/>
+  <path d="M204 185 Q210 175 216 185" fill="none" stroke="#C0C0C0" stroke-width="3"/>
+  <!-- Mirror -->
+  <rect x="175" y="60" width="70" height="90" rx="5" fill="#D4E8F0" stroke="#000" stroke-width="2"/>
+  <!-- Towel rack -->
+  <line x1="300" y1="180" x2="370" y2="180" stroke="#C0C0C0" stroke-width="3"/>
+  <rect x="305" y="180" width="25" height="60" rx="2" fill="#5B8FA5" stroke="#000" stroke-width="1"/>
+  <rect x="335" y="180" width="25" height="50" rx="2" fill="#5B8FA5" stroke="#000" stroke-width="1"/>
+  <!-- Bath mat -->
+  <rect x="140" y="310" width="120" height="50" rx="8" fill="#5B8FA5" stroke="#000" stroke-width="1"/>
+</svg>

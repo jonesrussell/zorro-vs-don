@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160">
+  <!-- Tail curled around -->
+  <path d="M90 130 Q110 120 108 100 Q106 85 95 90 Q88 95 92 105" fill="none" stroke="#1a1a2e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M90 130 Q110 120 108 100 Q106 85 95 90 Q88 95 92 105" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" fill-opacity="0"/>
+  <!-- Body (wider, sitting) -->
+  <ellipse cx="60" cy="110" rx="35" ry="30" fill="#1a1a2e" stroke="#000" stroke-width="3"/>
+  <!-- Belly patch -->
+  <ellipse cx="60" cy="112" rx="20" ry="20" fill="#fff" opacity="0.9"/>
+  <!-- Front paws -->
+  <ellipse cx="40" cy="138" rx="10" ry="6" fill="#1a1a2e" stroke="#000" stroke-width="3"/>
+  <ellipse cx="80" cy="138" rx="10" ry="6" fill="#1a1a2e" stroke="#000" stroke-width="3"/>
+  <!-- Head -->
+  <circle cx="60" cy="60" r="27" fill="#1a1a2e" stroke="#000" stroke-width="3"/>
+  <!-- Left ear -->
+  <polygon points="40,42 32,18 50,36" fill="#1a1a2e" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="42,40 36,24 49,37" fill="#e8a0bf"/>
+  <!-- Right ear -->
+  <polygon points="80,42 88,18 70,36" fill="#1a1a2e" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="78,40 84,24 71,37" fill="#e8a0bf"/>
+  <!-- Left eye -->
+  <ellipse cx="50" cy="57" rx="7" ry="8" fill="#fff" stroke="#000" stroke-width="2"/>
+  <circle cx="51" cy="58" r="3.5" fill="#000"/>
+  <!-- Right eye -->
+  <ellipse cx="70" cy="57" rx="7" ry="8" fill="#fff" stroke="#000" stroke-width="2"/>
+  <circle cx="69" cy="58" r="3.5" fill="#000"/>
+  <!-- Nose -->
+  <ellipse cx="60" cy="67" rx="3" ry="2" fill="#e8a0bf" stroke="#000" stroke-width="1.5"/>
+  <!-- Mouth -->
+  <path d="M57 70 Q60 74 63 70" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+  <!-- Whiskers left -->
+  <line x1="33" y1="63" x2="14" y2="59" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="33" y1="67" x2="14" y2="67" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="33" y1="71" x2="14" y2="75" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Whiskers right -->
+  <line x1="87" y1="63" x2="106" y2="59" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="87" y1="67" x2="106" y2="67" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="87" y1="71" x2="106" y2="75" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+</svg>
