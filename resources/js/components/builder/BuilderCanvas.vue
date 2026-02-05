@@ -26,6 +26,7 @@ const emit = defineEmits<{
 }>();
 
 const containerRef = ref<HTMLElement | null>(null);
+const stageRef = ref<InstanceType<any> | null>(null);
 const stageSize = ref({ width: STAGE_WIDTH, height: STAGE_HEIGHT });
 const stageScale = ref(1);
 const transformerRef = ref<InstanceType<any> | null>(null);
@@ -175,6 +176,36 @@ function handleKeydown(e: KeyboardEvent) {
 const selectedNodeId = computed(() =>
     props.selectedLayer ? `${props.selectedLayer.panelIndex}-${props.selectedLayer.layerId}` : null
 );
+
+/**
+ * Export the canvas at 1200x400 as a PNG data URL (for saving rendered image).
+ */
+async function captureAsDataURL(): Promise<string | null> {
+    const stage = stageRef.value?.getStage?.() ?? stageRef.value?.getNode?.();
+    if (!stage) return null;
+    const layers = stage.getLayers?.() ?? [];
+    const layer = layers[0] ?? null;
+    const prevWidth = stage.width?.() ?? stage.getAttr?.('width');
+    const prevHeight = stage.height?.() ?? stage.getAttr?.('height');
+    const prevScaleX = layer?.scaleX?.() ?? 1;
+    const prevScaleY = layer?.scaleY?.() ?? 1;
+    stage.setAttrs?.({ width: STAGE_WIDTH, height: STAGE_HEIGHT });
+    if (layer) {
+        layer.scaleX(1);
+        layer.scaleY(1);
+    }
+    stage.batchDraw();
+    const data = stage.toDataURL({ pixelRatio: 1 });
+    stage.setAttrs?.({ width: prevWidth, height: prevHeight });
+    if (layer) {
+        layer.scaleX(prevScaleX);
+        layer.scaleY(prevScaleY);
+    }
+    stage.batchDraw();
+    return data;
+}
+
+defineExpose({ captureAsDataURL });
 </script>
 
 <template>
@@ -186,7 +217,7 @@ const selectedNodeId = computed(() =>
         @keydown="handleKeydown"
         tabindex="0"
     >
-        <v-stage :config="stageConfig" @click="handleStageClick">
+        <v-stage ref="stageRef" :config="stageConfig" @click="handleStageClick">
             <v-layer :config="layerConfig">
                 <v-group
                     v-for="(panelConfig, panelIndex) in panelConfigs"

@@ -53,6 +53,8 @@ const saveError = ref('');
 const publishModalOpen = ref(false);
 const saving = ref(false);
 const publishing = ref(false);
+const rendering = ref(false);
+const canvasRef = ref<InstanceType<typeof BuilderCanvas> | null>(null);
 
 function getCsrfToken(): string {
     const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
@@ -87,6 +89,27 @@ async function handleSave() {
     }
 }
 
+async function renderImage(): Promise<boolean> {
+    const dataUrl = await canvasRef.value?.captureAsDataURL?.();
+    if (!dataUrl) return false;
+    const url = `/dashboard/builder/${props.comic.id}/render`;
+    const res = await fetch(url, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+            'X-XSRF-TOKEN': getCsrfToken(),
+        },
+        body: JSON.stringify({ image: dataUrl }),
+        credentials: 'same-origin',
+    });
+    if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.message || `Render failed: ${res.status}`);
+    }
+    return true;
+}
+
 async function handlePublish(payload: { publishNow: boolean; scheduledAt?: string }) {
     publishModalOpen.value = false;
     publishing.value = true;
@@ -110,11 +133,36 @@ async function handlePublish(payload: { publishNow: boolean; scheduledAt?: strin
             throw new Error(data.message || `Publish failed: ${res.status}`);
         }
         saveMessage.value = payload.publishNow ? 'Published!' : 'Scheduled!';
+        if (payload.publishNow) {
+            rendering.value = true;
+            try {
+                const ok = await renderImage();
+                if (ok) saveMessage.value = 'Published! Image saved.';
+            } catch {
+                saveMessage.value = 'Published! Render image failed — use "Render image" to retry.';
+            } finally {
+                rendering.value = false;
+            }
+        }
         setTimeout(() => (saveMessage.value = ''), 2000);
     } catch (e) {
         saveError.value = e instanceof Error ? e.message : 'Publish failed';
     } finally {
         publishing.value = false;
+    }
+}
+
+async function handleRenderImage() {
+    saveError.value = '';
+    rendering.value = true;
+    try {
+        await renderImage();
+        saveMessage.value = 'Image saved!';
+        setTimeout(() => (saveMessage.value = ''), 2000);
+    } catch (e) {
+        saveError.value = e instanceof Error ? e.message : 'Render failed';
+    } finally {
+        rendering.value = false;
     }
 }
 
@@ -142,6 +190,14 @@ const assetsForCanvas = computed(() =>
                 <Button variant="outline" size="sm" :disabled="saving" @click="handleSave">
                     {{ saving ? 'Saving…' : 'Save' }}
                 </Button>
+                <Button
+                    variant="outline"
+                    size="sm"
+                    :disabled="rendering"
+                    @click="handleRenderImage"
+                >
+                    {{ rendering ? 'Rendering…' : 'Render image' }}
+                </Button>
                 <Button size="sm" :disabled="publishing" @click="publishModalOpen = true">
                     {{ publishing ? 'Publishing…' : 'Publish' }}
                 </Button>
@@ -153,6 +209,7 @@ const assetsForCanvas = computed(() =>
 
             <main class="min-w-0 flex-1">
                 <BuilderCanvas
+                    ref="canvasRef"
                     :project-data="projectData"
                     :assets="assetsForCanvas"
                     :selected-layer="selectedLayer"
