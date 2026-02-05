@@ -7,7 +7,10 @@ import BuilderLayersPanel from '@/components/builder/BuilderLayersPanel.vue';
 import PublishModal from '@/components/builder/PublishModal.vue';
 import { Button } from '@/components/ui/button';
 import { useBuilderState } from '@/composables/useBuilderState';
-import { save as saveRoute, publish as publishRoute } from '@/routes/dashboard/builder';
+import {
+    save as saveRoute,
+    publish as publishRoute,
+} from '@/routes/dashboard/builder';
 
 interface Comic {
     id: number;
@@ -110,14 +113,20 @@ async function renderImage(): Promise<boolean> {
     return true;
 }
 
-async function handlePublish(payload: { publishNow: boolean; scheduledAt?: string }) {
+async function handlePublish(payload: {
+    publishNow: boolean;
+    scheduledAt?: string;
+}) {
     publishModalOpen.value = false;
     publishing.value = true;
     saveError.value = '';
     try {
         const url = publishRoute.url({ comic: props.comic.id });
-        const body: Record<string, unknown> = { publish_now: payload.publishNow };
-        if (!payload.publishNow && payload.scheduledAt) body.scheduled_at = payload.scheduledAt;
+        const body: Record<string, unknown> = {
+            publish_now: payload.publishNow,
+        };
+        if (!payload.publishNow && payload.scheduledAt)
+            body.scheduled_at = payload.scheduledAt;
         const res = await fetch(url, {
             method: 'POST',
             headers: {
@@ -139,7 +148,8 @@ async function handlePublish(payload: { publishNow: boolean; scheduledAt?: strin
                 const ok = await renderImage();
                 if (ok) saveMessage.value = 'Published! Image saved.';
             } catch {
-                saveMessage.value = 'Published! Render image failed — use "Render image" to retry.';
+                saveMessage.value =
+                    'Published! Render image failed — use "Render image" to retry.';
             } finally {
                 rendering.value = false;
             }
@@ -167,7 +177,11 @@ async function handleRenderImage() {
 }
 
 const assetsForCanvas = computed(() =>
-    props.assets.map((a) => ({ id: a.id, name: a.name, file_path: a.file_path }))
+    props.assets.map((a) => ({
+        id: a.id,
+        name: a.name,
+        file_path: a.file_path,
+    })),
 );
 </script>
 
@@ -177,17 +191,30 @@ const assetsForCanvas = computed(() =>
     <div class="flex h-screen flex-col">
         <header class="flex items-center justify-between border-b px-4 py-2">
             <div class="flex items-center gap-4">
-                <Link :href="'/dashboard/comics'" class="text-sm text-muted-foreground hover:text-foreground">
+                <Link
+                    :href="'/dashboard/comics'"
+                    class="text-sm text-muted-foreground hover:text-foreground"
+                >
                     ← Back
                 </Link>
                 <h1 class="font-semibold">{{ comic.title }}</h1>
-                <span v-if="saveMessage" class="text-sm text-green-600 dark:text-green-400">
+                <span
+                    v-if="saveMessage"
+                    class="text-sm text-green-600 dark:text-green-400"
+                >
                     {{ saveMessage }}
                 </span>
-                <span v-if="saveError" class="text-sm text-destructive">{{ saveError }}</span>
+                <span v-if="saveError" class="text-sm text-destructive">{{
+                    saveError
+                }}</span>
             </div>
             <div class="flex gap-2">
-                <Button variant="outline" size="sm" :disabled="saving" @click="handleSave">
+                <Button
+                    variant="outline"
+                    size="sm"
+                    :disabled="saving"
+                    @click="handleSave"
+                >
                     {{ saving ? 'Saving…' : 'Save' }}
                 </Button>
                 <Button
@@ -198,7 +225,11 @@ const assetsForCanvas = computed(() =>
                 >
                     {{ rendering ? 'Rendering…' : 'Render image' }}
                 </Button>
-                <Button size="sm" :disabled="publishing" @click="publishModalOpen = true">
+                <Button
+                    size="sm"
+                    :disabled="publishing"
+                    @click="publishModalOpen = true"
+                >
                     {{ publishing ? 'Publishing…' : 'Publish' }}
                 </Button>
             </div>

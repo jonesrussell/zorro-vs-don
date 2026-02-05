@@ -23,7 +23,8 @@ const props = defineProps<{
 }>();
 
 const assetsByCharacter = computed(() => {
-    const withChar: Array<{ character: Character | null; assets: Asset[] }> = [];
+    const withChar: Array<{ character: Character | null; assets: Asset[] }> =
+        [];
     const noCharacter = props.assets.filter((a) => !a.character_id);
     const withCharacter = props.assets.filter((a) => a.character_id);
     const byChar = new Map<number, Asset[]>();
@@ -36,7 +37,8 @@ const assetsByCharacter = computed(() => {
         const list = byChar.get(c.id) ?? [];
         if (list.length) withChar.push({ character: c, assets: list });
     }
-    if (noCharacter.length) withChar.push({ character: null, assets: noCharacter });
+    if (noCharacter.length)
+        withChar.push({ character: null, assets: noCharacter });
     return withChar;
 });
 
@@ -52,10 +54,18 @@ function startDrag(e: DragEvent, assetId: number) {
             <h2 class="font-semibold">Assets</h2>
         </div>
         <div class="flex-1 overflow-y-auto p-3">
-            <div v-for="group in assetsByCharacter" :key="group.character?.id ?? 'none'" class="mb-4">
+            <div
+                v-for="group in assetsByCharacter"
+                :key="group.character?.id ?? 'none'"
+                class="mb-4"
+            >
                 <h3
-                    class="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground"
-                    :style="group.character ? { color: group.character.color } : undefined"
+                    class="mb-2 text-xs font-medium tracking-wide text-muted-foreground uppercase"
+                    :style="
+                        group.character
+                            ? { color: group.character.color }
+                            : undefined
+                    "
                 >
                     {{ group.character?.name ?? 'Other' }}
                 </h3>
@@ -68,7 +78,9 @@ function startDrag(e: DragEvent, assetId: number) {
                         draggable="true"
                         @dragstart="startDrag($event, asset.id)"
                     >
-                        <div class="aspect-square w-full overflow-hidden rounded border bg-muted">
+                        <div
+                            class="aspect-square w-full overflow-hidden rounded border bg-muted"
+                        >
                             <img
                                 v-if="asset.file_path"
                                 :src="`/storage/${asset.file_path}`"
@@ -77,7 +89,9 @@ function startDrag(e: DragEvent, assetId: number) {
                                 draggable="false"
                             />
                         </div>
-                        <span class="mt-1 truncate text-xs">{{ asset.name }}</span>
+                        <span class="mt-1 truncate text-xs">{{
+                            asset.name
+                        }}</span>
                     </button>
                 </div>
             </div>

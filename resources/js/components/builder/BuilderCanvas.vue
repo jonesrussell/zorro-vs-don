@@ -12,17 +12,24 @@ const props = defineProps<{
     projectData: { panels: BuilderPanel[] };
     assets: Array<{ id: number; name: string; file_path: string }>;
     selectedLayer: { panelIndex: number; layerId: string } | null;
-    onAddLayer: (panelIndex: number, assetId: number, x: number, y: number) => void;
+    onAddLayer: (
+        panelIndex: number,
+        assetId: number,
+        x: number,
+        y: number,
+    ) => void;
     onUpdateLayer: (
         panelIndex: number,
         layerId: string,
-        updates: Partial<Pick<BuilderLayer, 'x' | 'y' | 'scale' | 'rotation'>>
+        updates: Partial<Pick<BuilderLayer, 'x' | 'y' | 'scale' | 'rotation'>>,
     ) => void;
     onRemoveLayer: (panelIndex: number, layerId: string) => void;
 }>();
 
 const emit = defineEmits<{
-    'update:selectedLayer': [value: { panelIndex: number; layerId: string } | null];
+    'update:selectedLayer': [
+        value: { panelIndex: number; layerId: string } | null,
+    ];
 }>();
 
 const containerRef = ref<HTMLElement | null>(null);
@@ -30,7 +37,9 @@ const stageRef = ref<InstanceType<any> | null>(null);
 const stageSize = ref({ width: STAGE_WIDTH, height: STAGE_HEIGHT });
 const stageScale = ref(1);
 const transformerRef = ref<InstanceType<any> | null>(null);
-const assetRefsMap = ref<Record<string, InstanceType<typeof BuilderCanvasAsset> | null>>({});
+const assetRefsMap = ref<
+    Record<string, InstanceType<typeof BuilderCanvasAsset> | null>
+>({});
 
 function setAssetRef(panelIndex: number, layerId: string, el: any) {
     const key = `${panelIndex}-${layerId}`;
@@ -79,7 +88,7 @@ watch(
             tr.nodes([]);
         }
     },
-    { immediate: true }
+    { immediate: true },
 );
 
 const stageConfig = computed(() => ({
@@ -124,7 +133,13 @@ function handleDrop(e: DragEvent) {
     if (panelIndex < 0 || panelIndex > 2) return;
     const panelX = x - panelIndex * PANEL_WIDTH;
     const panelY = y;
-    if (panelX < 0 || panelX > PANEL_WIDTH || panelY < 0 || panelY > PANEL_HEIGHT) return;
+    if (
+        panelX < 0 ||
+        panelX > PANEL_WIDTH ||
+        panelY < 0 ||
+        panelY > PANEL_HEIGHT
+    )
+        return;
 
     props.onAddLayer(panelIndex, data.assetId, panelX, panelY);
 }
@@ -142,7 +157,11 @@ function handleStageClick() {
     emit('update:selectedLayer', null);
 }
 
-function handleDragEnd(panelIndex: number, layerId: string, node: { x: () => number; y: () => number }) {
+function handleDragEnd(
+    panelIndex: number,
+    layerId: string,
+    node: { x: () => number; y: () => number },
+) {
     props.onUpdateLayer(panelIndex, layerId, { x: node.x(), y: node.y() });
 }
 
@@ -155,7 +174,7 @@ function handleTransformEnd(
         scaleX: () => number;
         scaleY: () => number;
         rotation: () => number;
-    }
+    },
 ) {
     props.onUpdateLayer(panelIndex, layerId, {
         x: node.x(),
@@ -169,12 +188,17 @@ function handleKeydown(e: KeyboardEvent) {
     if (e.key !== 'Delete' && e.key !== 'Backspace') return;
     if (!props.selectedLayer) return;
     e.preventDefault();
-    props.onRemoveLayer(props.selectedLayer.panelIndex, props.selectedLayer.layerId);
+    props.onRemoveLayer(
+        props.selectedLayer.panelIndex,
+        props.selectedLayer.layerId,
+    );
     emit('update:selectedLayer', null);
 }
 
 const selectedNodeId = computed(() =>
-    props.selectedLayer ? `${props.selectedLayer.panelIndex}-${props.selectedLayer.layerId}` : null
+    props.selectedLayer
+        ? `${props.selectedLayer.panelIndex}-${props.selectedLayer.layerId}`
+        : null,
 );
 
 /**
@@ -225,7 +249,12 @@ defineExpose({ captureAsDataURL });
                     :config="{
                         x: panelConfig.x,
                         y: panelConfig.y,
-                        clip: { x: 0, y: 0, width: PANEL_WIDTH, height: PANEL_HEIGHT },
+                        clip: {
+                            x: 0,
+                            y: 0,
+                            width: PANEL_WIDTH,
+                            height: PANEL_HEIGHT,
+                        },
                     }"
                 >
                     <v-rect
@@ -240,16 +269,40 @@ defineExpose({ captureAsDataURL });
                             listening: false,
                         }"
                     />
-                    <template v-for="layer in projectData.panels[panelIndex]?.layers ?? []" :key="layer.layerId">
+                    <template
+                        v-for="layer in projectData.panels[panelIndex]
+                            ?.layers ?? []"
+                        :key="layer.layerId"
+                    >
                         <BuilderCanvasAsset
                             v-if="layer.visible && getAssetById(layer.assetId)"
-                            :ref="(el: any) => setAssetRef(panelIndex, layer.layerId, el)"
+                            :ref="
+                                (el: any) =>
+                                    setAssetRef(panelIndex, layer.layerId, el)
+                            "
                             :layer="layer"
                             :asset="getAssetById(layer.assetId)!"
-                            :is-selected="selectedNodeId === `${panelIndex}-${layer.layerId}`"
+                            :is-selected="
+                                selectedNodeId ===
+                                `${panelIndex}-${layer.layerId}`
+                            "
                             @click="selectLayer(panelIndex, layer.layerId)"
-                            @dragend="(node: any) => handleDragEnd(panelIndex, layer.layerId, node)"
-                            @transformend="(node: any) => handleTransformEnd(panelIndex, layer.layerId, node)"
+                            @dragend="
+                                (node: any) =>
+                                    handleDragEnd(
+                                        panelIndex,
+                                        layer.layerId,
+                                        node,
+                                    )
+                            "
+                            @transformend="
+                                (node: any) =>
+                                    handleTransformEnd(
+                                        panelIndex,
+                                        layer.layerId,
+                                        node,
+                                    )
+                            "
                         />
                     </template>
                 </v-group>
@@ -257,7 +310,12 @@ defineExpose({ captureAsDataURL });
                     ref="transformerRef"
                     :config="{
                         rotateEnabled: true,
-                        enabledAnchors: ['top-left', 'top-right', 'bottom-left', 'bottom-right'],
+                        enabledAnchors: [
+                            'top-left',
+                            'top-right',
+                            'bottom-left',
+                            'bottom-right',
+                        ],
                     }"
                 />
             </v-layer>

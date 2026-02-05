@@ -104,7 +104,11 @@ function getConfirmCodeError(
     }
     if (typeof nested === 'string') return nested;
     const flat = errs.code;
-    return typeof flat === 'string' ? flat : Array.isArray(flat) ? flat[0] : undefined;
+    return typeof flat === 'string'
+        ? flat
+        : Array.isArray(flat)
+          ? flat[0]
+          : undefined;
 }
 
 watch(

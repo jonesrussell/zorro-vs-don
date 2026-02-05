@@ -35,7 +35,7 @@ watch(
             d.setDate(d.getDate() + 1);
             scheduledAt.value = d.toISOString().slice(0, 16);
         }
-    }
+    },
 );
 
 function submit() {
@@ -43,7 +43,10 @@ function submit() {
         emit('publish', { publishNow: true });
     } else {
         if (!scheduledAt.value) return;
-        emit('publish', { publishNow: false, scheduledAt: new Date(scheduledAt.value).toISOString() });
+        emit('publish', {
+            publishNow: false,
+            scheduledAt: new Date(scheduledAt.value).toISOString(),
+        });
     }
     emit('close');
 }
@@ -67,7 +70,9 @@ function submit() {
                         :value="true"
                         class="h-4 w-4"
                     />
-                    <Label for="publish-now" class="cursor-pointer font-normal">Publish now</Label>
+                    <Label for="publish-now" class="cursor-pointer font-normal"
+                        >Publish now</Label
+                    >
                 </div>
                 <div class="flex items-center space-x-2">
                     <input
@@ -77,7 +82,10 @@ function submit() {
                         :value="false"
                         class="h-4 w-4"
                     />
-                    <Label for="publish-schedule" class="cursor-pointer font-normal">
+                    <Label
+                        for="publish-schedule"
+                        class="cursor-pointer font-normal"
+                    >
                         Schedule for
                     </Label>
                 </div>

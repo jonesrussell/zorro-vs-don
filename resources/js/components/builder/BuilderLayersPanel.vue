@@ -7,13 +7,23 @@ const props = defineProps<{
     projectData: { panels: BuilderPanel[] };
     assets: Array<{ id: number; name: string }>;
     selectedLayer: { panelIndex: number; layerId: string } | null;
-    onReorder: (panelIndex: number, layerId: string, direction: 'up' | 'down') => void;
-    onToggleVisibility: (panelIndex: number, layerId: string, visible: boolean) => void;
+    onReorder: (
+        panelIndex: number,
+        layerId: string,
+        direction: 'up' | 'down',
+    ) => void;
+    onToggleVisibility: (
+        panelIndex: number,
+        layerId: string,
+        visible: boolean,
+    ) => void;
     onDelete: (panelIndex: number, layerId: string) => void;
 }>();
 
 const emit = defineEmits<{
-    'update:selectedLayer': [value: { panelIndex: number; layerId: string } | null];
+    'update:selectedLayer': [
+        value: { panelIndex: number; layerId: string } | null,
+    ];
 }>();
 
 function getAssetName(assetId: number): string {
@@ -23,7 +33,8 @@ function getAssetName(assetId: number): string {
 
 function isSelected(panelIndex: number, layerId: string): boolean {
     return (
-        props.selectedLayer?.panelIndex === panelIndex && props.selectedLayer?.layerId === layerId
+        props.selectedLayer?.panelIndex === panelIndex &&
+        props.selectedLayer?.layerId === layerId
     );
 }
 
@@ -49,16 +60,23 @@ const panelLabels: Record<string, string> = {
                 :key="panel.id"
                 class="mb-4"
             >
-                <h3 class="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <h3
+                    class="mb-2 text-xs font-medium tracking-wide text-muted-foreground uppercase"
+                >
                     {{ panelLabels[panel.id] ?? panel.id }}
                 </h3>
                 <div class="space-y-1">
                     <div
-                        v-for="(layer, layerIndex) in [...panel.layers].sort((a, b) => a.zIndex - b.zIndex)"
+                        v-for="(layer, layerIndex) in [...panel.layers].sort(
+                            (a, b) => a.zIndex - b.zIndex,
+                        )"
                         :key="layer.layerId"
                         class="flex items-center gap-1 rounded border bg-card px-2 py-1.5 text-sm"
                         :class="{
-                            'ring-2 ring-primary': isSelected(panelIndex, layer.layerId),
+                            'ring-2 ring-primary': isSelected(
+                                panelIndex,
+                                layer.layerId,
+                            ),
                         }"
                     >
                         <button
@@ -74,18 +92,31 @@ const panelLabels: Record<string, string> = {
                                 size="icon"
                                 class="h-7 w-7"
                                 :title="layer.visible ? 'Hide' : 'Show'"
-                                @click.stop="onToggleVisibility(panelIndex, layer.layerId, !layer.visible)"
+                                @click.stop="
+                                    onToggleVisibility(
+                                        panelIndex,
+                                        layer.layerId,
+                                        !layer.visible,
+                                    )
+                                "
                             >
                                 <Eye v-if="layer.visible" class="h-3.5 w-3.5" />
-                                <EyeOff v-else class="h-3.5 w-3.5 text-muted-foreground" />
+                                <EyeOff
+                                    v-else
+                                    class="h-3.5 w-3.5 text-muted-foreground"
+                                />
                             </Button>
                             <Button
                                 variant="ghost"
                                 size="icon"
                                 class="h-7 w-7"
                                 title="Move up"
-                                :disabled="layerIndex >= panel.layers.length - 1"
-                                @click.stop="onReorder(panelIndex, layer.layerId, 'up')"
+                                :disabled="
+                                    layerIndex >= panel.layers.length - 1
+                                "
+                                @click.stop="
+                                    onReorder(panelIndex, layer.layerId, 'up')
+                                "
                             >
                                 <ChevronUp class="h-3.5 w-3.5" />
                             </Button>
@@ -95,7 +126,9 @@ const panelLabels: Record<string, string> = {
                                 class="h-7 w-7"
                                 title="Move down"
                                 :disabled="layerIndex <= 0"
-                                @click.stop="onReorder(panelIndex, layer.layerId, 'down')"
+                                @click.stop="
+                                    onReorder(panelIndex, layer.layerId, 'down')
+                                "
                             >
                                 <ChevronDown class="h-3.5 w-3.5" />
                             </Button>
@@ -104,7 +137,9 @@ const panelLabels: Record<string, string> = {
                                 size="icon"
                                 class="h-7 w-7 text-destructive hover:text-destructive"
                                 title="Delete"
-                                @click.stop="onDelete(panelIndex, layer.layerId)"
+                                @click.stop="
+                                    onDelete(panelIndex, layer.layerId)
+                                "
                             >
                                 <Trash2 class="h-3.5 w-3.5" />
                             </Button>

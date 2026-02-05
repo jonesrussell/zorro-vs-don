@@ -22,7 +22,10 @@ export interface BuilderProjectData {
 }
 
 function uuid(): string {
-    return crypto.randomUUID?.() ?? `layer-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    return (
+        crypto.randomUUID?.() ??
+        `layer-${Date.now()}-${Math.random().toString(36).slice(2)}`
+    );
 }
 
 function ensureLayerShape(layer: unknown): BuilderLayer {
@@ -40,22 +43,43 @@ function ensureLayerShape(layer: unknown): BuilderLayer {
     };
 }
 
-function ensurePanelsShape(projectData: BuilderProjectData | Record<string, unknown> | null | undefined): BuilderProjectData {
-    const panels = (projectData as BuilderProjectData | undefined)?.panels ?? [];
-    const ids: Array<'panel-1' | 'panel-2' | 'panel-3'> = ['panel-1', 'panel-2', 'panel-3'];
+function ensurePanelsShape(
+    projectData:
+        | BuilderProjectData
+        | Record<string, unknown>
+        | null
+        | undefined,
+): BuilderProjectData {
+    const panels =
+        (projectData as BuilderProjectData | undefined)?.panels ?? [];
+    const ids: Array<'panel-1' | 'panel-2' | 'panel-3'> = [
+        'panel-1',
+        'panel-2',
+        'panel-3',
+    ];
     return {
         panels: ids.map((id) => {
             const existing = panels.find((p) => p.id === id);
             return {
                 id,
-                layers: (existing?.layers ?? []).map((l) => ensureLayerShape(l)),
+                layers: (existing?.layers ?? []).map((l) =>
+                    ensureLayerShape(l),
+                ),
             };
         }),
     };
 }
 
-export function useBuilderState(initialProjectData: BuilderProjectData | Record<string, unknown> | null | undefined) {
-    const projectData: Ref<BuilderProjectData> = ref(ensurePanelsShape(initialProjectData));
+export function useBuilderState(
+    initialProjectData:
+        | BuilderProjectData
+        | Record<string, unknown>
+        | null
+        | undefined,
+) {
+    const projectData: Ref<BuilderProjectData> = ref(
+        ensurePanelsShape(initialProjectData),
+    );
 
     function getNextZIndex(panelIndex: number): number {
         const layers = projectData.value.panels[panelIndex]?.layers ?? [];
@@ -63,7 +87,12 @@ export function useBuilderState(initialProjectData: BuilderProjectData | Record<
         return Math.max(...layers.map((l) => l.zIndex), -1) + 1;
     }
 
-    function addLayer(panelIndex: number, assetId: number, x: number, y: number): BuilderLayer {
+    function addLayer(
+        panelIndex: number,
+        assetId: number,
+        x: number,
+        y: number,
+    ): BuilderLayer {
         const panel = projectData.value.panels[panelIndex];
         if (!panel) throw new Error(`Invalid panel index: ${panelIndex}`);
         const zIndex = getNextZIndex(panelIndex);
@@ -85,7 +114,12 @@ export function useBuilderState(initialProjectData: BuilderProjectData | Record<
     function updateLayer(
         panelIndex: number,
         layerIndex: number,
-        updates: Partial<Pick<BuilderLayer, 'x' | 'y' | 'scale' | 'rotation' | 'zIndex' | 'visible'>>
+        updates: Partial<
+            Pick<
+                BuilderLayer,
+                'x' | 'y' | 'scale' | 'rotation' | 'zIndex' | 'visible'
+            >
+        >,
     ): void {
         const panel = projectData.value.panels[panelIndex];
         const layer = panel?.layers[layerIndex];
@@ -102,7 +136,12 @@ export function useBuilderState(initialProjectData: BuilderProjectData | Record<
     function updateLayerById(
         panelIndex: number,
         layerId: string,
-        updates: Partial<Pick<BuilderLayer, 'x' | 'y' | 'scale' | 'rotation' | 'zIndex' | 'visible'>>
+        updates: Partial<
+            Pick<
+                BuilderLayer,
+                'x' | 'y' | 'scale' | 'rotation' | 'zIndex' | 'visible'
+            >
+        >,
     ): void {
         const idx = findLayerIndex(panelIndex, layerId);
         if (idx >= 0) updateLayer(panelIndex, idx, updates);
@@ -115,7 +154,11 @@ export function useBuilderState(initialProjectData: BuilderProjectData | Record<
         if (i >= 0) panel.layers.splice(i, 1);
     }
 
-    function reorderLayer(panelIndex: number, layerId: string, direction: 'up' | 'down'): void {
+    function reorderLayer(
+        panelIndex: number,
+        layerId: string,
+        direction: 'up' | 'down',
+    ): void {
         const panel = projectData.value.panels[panelIndex];
         if (!panel) return;
         const i = panel.layers.findIndex((l) => l.layerId === layerId);
@@ -128,7 +171,11 @@ export function useBuilderState(initialProjectData: BuilderProjectData | Record<
         panel.layers = layers;
     }
 
-    function setLayerVisibility(panelIndex: number, layerId: string, visible: boolean): void {
+    function setLayerVisibility(
+        panelIndex: number,
+        layerId: string,
+        visible: boolean,
+    ): void {
         updateLayerById(panelIndex, layerId, { visible });
     }
 

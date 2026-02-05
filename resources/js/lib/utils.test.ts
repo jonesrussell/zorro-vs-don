@@ -7,7 +7,9 @@ describe('cn', () => {
     });
 
     it('handles conditional classes', () => {
-        expect(cn('base', false && 'hidden', true && 'block')).toBe('base block');
+        expect(cn('base', false && 'hidden', true && 'block')).toBe(
+            'base block',
+        );
     });
 
     it('merges tailwind classes correctly', () => {

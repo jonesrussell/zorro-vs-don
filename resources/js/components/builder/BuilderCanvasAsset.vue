@@ -51,7 +51,7 @@ watch(
         imageConfig.value.rotation = layer.rotation;
         imageConfig.value.layerId = layer.layerId;
     },
-    { deep: true }
+    { deep: true },
 );
 
 onMounted(() => {
