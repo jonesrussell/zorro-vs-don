@@ -75,6 +75,30 @@ class AssetSeeder extends Seeder
             'dara' => 'Dara',
         ];
 
+        $characterDisplayNames = [
+            'zorro/angry.svg' => 'Zorro – Angry',
+            'zorro/happy.svg' => 'Zorro – Happy',
+            'zorro/sitting.svg' => 'Zorro – Sitting',
+            'zorro/sleeping.svg' => 'Zorro – Sleeping',
+            'zorro/standing.svg' => 'Zorro – Standing',
+            'zorro/surprised.svg' => 'Zorro – Surprised',
+            'zorro/walking.svg' => 'Zorro – Walking',
+            'don/angry.svg' => 'Don – Angry',
+            'don/happy.svg' => 'Don – Happy',
+            'don/pointing.svg' => 'Don – Pointing',
+            'don/sitting.svg' => 'Don – Sitting',
+            'don/standing.svg' => 'Don – Standing',
+            'don/surprised.svg' => 'Don – Surprised',
+            'don/walking.svg' => 'Don – Walking',
+            'dara/hands-on-hips.svg' => 'Dara – Hands on hips',
+            'dara/happy.svg' => 'Dara – Happy',
+            'dara/sitting.svg' => 'Dara – Sitting',
+            'dara/standing.svg' => 'Dara – Standing',
+            'dara/surprised.svg' => 'Dara – Surprised',
+            'dara/walking.svg' => 'Dara – Walking',
+            'dara/waving.svg' => 'Dara – Waving',
+        ];
+
         foreach ($characterDirs as $dirName => $characterName) {
             $character = Character::where('name', $characterName)->first();
 
@@ -92,8 +116,10 @@ class AssetSeeder extends Seeder
 
             foreach ($files as $filePath) {
                 $fileName = basename($filePath);
+                $key = "{$dirName}/{$fileName}";
                 $poseName = ucfirst(str_replace(['.svg', '-'], ['', ' '], $fileName));
-                $name = "{$characterName} - {$poseName}";
+                $name = $characterDisplayNames[$key]
+                    ?? "{$characterName} – {$poseName}";
                 $storagePath = "assets/characters/{$dirName}/{$fileName}";
 
                 $disk->put($storagePath, file_get_contents($filePath));

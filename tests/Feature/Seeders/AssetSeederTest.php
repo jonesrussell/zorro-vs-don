@@ -29,3 +29,24 @@ test('asset seeder creates lawn component assets with correct names and category
         expect($asset->is_system)->toBeTrue();
     }
 });
+
+test('asset seeder creates character pose assets with correct names and category', function () {
+    $this->seed(AssetSeeder::class);
+
+    $characterNames = [
+        'Zorro – Happy',
+        'Zorro – Standing',
+        'Don – Angry',
+        'Don – Pointing',
+        'Dara – Hands on hips',
+        'Dara – Waving',
+    ];
+
+    foreach ($characterNames as $name) {
+        $asset = Asset::where('name', $name)->first();
+        expect($asset)->not->toBeNull();
+        expect($asset->category)->toBe(AssetCategory::Character);
+        expect($asset->character_id)->not->toBeNull();
+        expect($asset->is_system)->toBeTrue();
+    }
+});
