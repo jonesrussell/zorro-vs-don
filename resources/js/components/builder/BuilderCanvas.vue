@@ -14,9 +14,55 @@ import type {
 const PANEL_WIDTH = 400;
 const PANEL_HEIGHT = 400;
 const GUTTER = 8;
+const SNAP_THRESHOLD_PX = 8;
 const OUTER_FRAME = 6;
 const CANVAS_WIDTH = OUTER_FRAME * 2 + PANEL_WIDTH * 3 + GUTTER * 2;
 const CANVAS_HEIGHT = OUTER_FRAME * 2 + PANEL_HEIGHT;
+
+function snapToPanelEdges(
+    x: number,
+    y: number,
+    width: number = 0,
+    height: number = 0,
+    threshold: number = SNAP_THRESHOLD_PX,
+): { x: number; y: number } {
+    const centerX = 200;
+    const centerY = 200;
+
+    const xTargets: number[] = [0];
+    if (width > 0) {
+        xTargets.push(centerX - width / 2, PANEL_WIDTH - width);
+    } else {
+        xTargets.push(centerX, PANEL_WIDTH);
+    }
+    let bestX = x;
+    let bestXDist = Infinity;
+    for (const t of xTargets) {
+        const d = Math.abs(x - t);
+        if (d <= threshold && d < bestXDist) {
+            bestXDist = d;
+            bestX = t;
+        }
+    }
+
+    const yTargets: number[] = [0];
+    if (height > 0) {
+        yTargets.push(centerY - height / 2, PANEL_HEIGHT - height);
+    } else {
+        yTargets.push(centerY, PANEL_HEIGHT);
+    }
+    let bestY = y;
+    let bestYDist = Infinity;
+    for (const t of yTargets) {
+        const d = Math.abs(y - t);
+        if (d <= threshold && d < bestYDist) {
+            bestYDist = d;
+            bestY = t;
+        }
+    }
+
+    return { x: bestX, y: bestY };
+}
 
 const props = defineProps<{
     projectData: { panels: BuilderPanel[] };
@@ -37,6 +83,7 @@ const props = defineProps<{
         y: number;
     };
     spaceHeld: boolean;
+    isPanning?: boolean;
     onAddLayer: (
         panelIndex: number,
         assetId: number,
@@ -61,6 +108,7 @@ const emit = defineEmits<{
     'update:selectedLayer': [
         value: { panelIndex: number; layerId: string } | null,
     ];
+    'stage-background-pointerdown': [evt: MouseEvent];
 }>();
 
 const stageRef = ref<InstanceType<any> | null>(null);
@@ -242,12 +290,36 @@ function handleStageClick(e: any) {
     }
 }
 
+function handleStageBackgroundPointerdown(e: any): void {
+    const stage = e.target.getStage();
+    if (!stage) return;
+    const target = e.target;
+    const isStageOrDirectChild =
+        target === stage || target.getParent?.() === stage;
+    if (isStageOrDirectChild && e.evt) {
+        emit('stage-background-pointerdown', e.evt);
+    }
+}
+
 function handleDragEnd(
     panelIndex: number,
     layerId: string,
-    node: { x: () => number; y: () => number },
+    node: {
+        x: () => number;
+        y: () => number;
+        width?: () => number;
+        height?: () => number;
+    },
 ) {
-    props.onUpdateLayer(panelIndex, layerId, { x: node.x(), y: node.y() });
+    const x = node.x();
+    const y = node.y();
+    const w = node.width?.() ?? 0;
+    const h = node.height?.() ?? 0;
+    const snapped = snapToPanelEdges(x, y, w, h);
+    props.onUpdateLayer(panelIndex, layerId, {
+        x: snapped.x,
+        y: snapped.y,
+    });
 }
 
 function handleTransformEnd(
@@ -256,14 +328,21 @@ function handleTransformEnd(
     node: {
         x: () => number;
         y: () => number;
+        width?: () => number;
+        height?: () => number;
         scaleX: () => number;
         scaleY: () => number;
         rotation: () => number;
     },
 ) {
+    const x = node.x();
+    const y = node.y();
+    const w = node.width?.() ?? 0;
+    const h = node.height?.() ?? 0;
+    const snapped = snapToPanelEdges(x, y, w, h);
     props.onUpdateLayer(panelIndex, layerId, {
-        x: node.x(),
-        y: node.y(),
+        x: snapped.x,
+        y: snapped.y,
         scaleX: node.scaleX(),
         scaleY: node.scaleY(),
         rotation: node.rotation(),
@@ -387,12 +466,17 @@ defineExpose({ captureAsDataURL });
             ref="stageRef"
             :config="stageConfig"
             @click="handleStageClick"
+            @mousedown="handleStageBackgroundPointerdown"
             :style="{
-                cursor: spaceHeld
-                    ? 'grab'
-                    : activeTool === 'text'
-                      ? 'crosshair'
-                      : 'default',
+                cursor: isPanning
+                    ? 'grabbing'
+                    : spaceHeld
+                      ? 'grab'
+                      : activeTool === 'select'
+                        ? 'grab'
+                        : activeTool === 'text'
+                          ? 'crosshair'
+                          : 'default',
             }"
         >
             <!-- Content layer: panels, assets, text -->

@@ -121,11 +121,22 @@ class AssetSeeder extends Seeder
             return;
         }
 
+        $lawnDisplayNames = [
+            'lawn.svg' => 'Lawn (full)',
+            'lawn-sky.svg' => 'Lawn – Sky',
+            'lawn-grass.svg' => 'Lawn – Grass',
+            'lawn-tree.svg' => 'Lawn – Tree',
+            'lawn-fence.svg' => 'Lawn – Fence',
+            'lawn-bushes.svg' => 'Lawn – Bushes',
+            'lawn-hills.svg' => 'Lawn – Hills',
+        ];
+
         $files = glob("{$sourceDir}/*.svg");
 
         foreach ($files as $filePath) {
             $fileName = basename($filePath);
-            $name = ucfirst(str_replace(['.svg', '-'], ['', ' '], $fileName));
+            $name = $lawnDisplayNames[$fileName]
+                ?? ucfirst(str_replace(['.svg', '-'], ['', ' '], $fileName));
             $storagePath = "assets/backgrounds/{$fileName}";
 
             $disk->put($storagePath, file_get_contents($filePath));

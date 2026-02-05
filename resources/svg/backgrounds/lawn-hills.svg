@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Distant horizon hills -->
+  <ellipse cx="300" cy="260" rx="100" ry="15" fill="#66BB6A"/>
+  <ellipse cx="400" cy="260" rx="80" ry="12" fill="#66BB6A"/>
+</svg>

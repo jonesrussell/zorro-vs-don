@@ -483,6 +483,7 @@ const assetsForCanvas = computed(() =>
                         :active-tool="activeTool"
                         :stage-config="stageConfig"
                         :space-held="spaceHeld"
+                        :is-panning="isPanning"
                         :on-add-layer="wrappedAddLayer"
                         :on-add-background-layer="wrappedAddBackgroundLayer"
                         :on-add-text-layer="wrappedAddTextLayer"
@@ -490,6 +491,11 @@ const assetsForCanvas = computed(() =>
                         :on-remove-layer="wrappedRemoveLayer"
                         :screen-to-canvas="screenToCanvas"
                         @update:selected-layer="selectedLayer = $event"
+                        @stage-background-pointerdown="
+                            (e: MouseEvent) => {
+                                if (e.button === 0) startPan(e);
+                            }
+                        "
                     />
                 </div>
             </main>
