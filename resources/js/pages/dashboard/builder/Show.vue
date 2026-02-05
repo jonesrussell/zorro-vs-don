@@ -1,25 +1,126 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, Link } from '@inertiajs/vue3';
+import { ref, computed } from 'vue';
+import BuilderAssetsPanel from '@/components/builder/BuilderAssetsPanel.vue';
+import BuilderCanvas from '@/components/builder/BuilderCanvas.vue';
+import BuilderLayersPanel from '@/components/builder/BuilderLayersPanel.vue';
+import PublishModal from '@/components/builder/PublishModal.vue';
+import { Button } from '@/components/ui/button';
+import { useBuilderState } from '@/composables/useBuilderState';
+import { save as saveRoute, publish as publishRoute } from '@/routes/dashboard/builder';
 
 interface Comic {
     id: number;
     title: string;
     slug: string;
     project_data: {
-        panels: Array<{
-            id: string;
-            layers: unknown[];
-        }>;
+        panels: Array<{ id: string; layers: unknown[] }>;
     };
 }
 
-interface Props {
-    comic: Comic;
-    assets: unknown[];
-    characters: unknown[];
+interface Asset {
+    id: number;
+    name: string;
+    file_path: string;
+    character_id?: number | null;
+    character?: { id: number; name: string; color: string } | null;
 }
 
-defineProps<Props>();
+interface Character {
+    id: number;
+    name: string;
+    color: string;
+}
+
+const props = defineProps<{
+    comic: Comic;
+    assets: Asset[];
+    characters: Character[];
+}>();
+
+const {
+    projectData,
+    addLayer,
+    updateLayerById,
+    removeLayer,
+    reorderLayer,
+    setLayerVisibility,
+} = useBuilderState(props.comic.project_data);
+
+const selectedLayer = ref<{ panelIndex: number; layerId: string } | null>(null);
+const saveMessage = ref('');
+const saveError = ref('');
+const publishModalOpen = ref(false);
+const saving = ref(false);
+const publishing = ref(false);
+
+function getCsrfToken(): string {
+    const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/);
+    return match ? decodeURIComponent(match[1]) : '';
+}
+
+async function handleSave() {
+    saveError.value = '';
+    saving.value = true;
+    try {
+        const url = saveRoute.url({ comic: props.comic.id });
+        const res = await fetch(url, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+                'X-XSRF-TOKEN': getCsrfToken(),
+            },
+            body: JSON.stringify({ project_data: projectData.value }),
+            credentials: 'same-origin',
+        });
+        if (!res.ok) {
+            const data = await res.json().catch(() => ({}));
+            throw new Error(data.message || `Save failed: ${res.status}`);
+        }
+        saveMessage.value = 'Saved!';
+        setTimeout(() => (saveMessage.value = ''), 2000);
+    } catch (e) {
+        saveError.value = e instanceof Error ? e.message : 'Save failed';
+    } finally {
+        saving.value = false;
+    }
+}
+
+async function handlePublish(payload: { publishNow: boolean; scheduledAt?: string }) {
+    publishModalOpen.value = false;
+    publishing.value = true;
+    saveError.value = '';
+    try {
+        const url = publishRoute.url({ comic: props.comic.id });
+        const body: Record<string, unknown> = { publish_now: payload.publishNow };
+        if (!payload.publishNow && payload.scheduledAt) body.scheduled_at = payload.scheduledAt;
+        const res = await fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+                'X-XSRF-TOKEN': getCsrfToken(),
+            },
+            body: JSON.stringify(body),
+            credentials: 'same-origin',
+        });
+        if (!res.ok) {
+            const data = await res.json().catch(() => ({}));
+            throw new Error(data.message || `Publish failed: ${res.status}`);
+        }
+        saveMessage.value = payload.publishNow ? 'Published!' : 'Scheduled!';
+        setTimeout(() => (saveMessage.value = ''), 2000);
+    } catch (e) {
+        saveError.value = e instanceof Error ? e.message : 'Publish failed';
+    } finally {
+        publishing.value = false;
+    }
+}
+
+const assetsForCanvas = computed(() =>
+    props.assets.map((a) => ({ id: a.id, name: a.name, file_path: a.file_path }))
+);
 </script>
 
 <template>
@@ -28,42 +129,56 @@ defineProps<Props>();
     <div class="flex h-screen flex-col">
         <header class="flex items-center justify-between border-b px-4 py-2">
             <div class="flex items-center gap-4">
-                <a href="/dashboard/comics" class="text-sm">&larr; Back</a>
+                <Link :href="'/dashboard/comics'" class="text-sm text-muted-foreground hover:text-foreground">
+                    ← Back
+                </Link>
                 <h1 class="font-semibold">{{ comic.title }}</h1>
+                <span v-if="saveMessage" class="text-sm text-green-600 dark:text-green-400">
+                    {{ saveMessage }}
+                </span>
+                <span v-if="saveError" class="text-sm text-destructive">{{ saveError }}</span>
             </div>
             <div class="flex gap-2">
-                <button class="rounded bg-gray-200 px-3 py-1">Save</button>
-                <button class="rounded bg-blue-500 px-3 py-1 text-white">
-                    Publish
-                </button>
+                <Button variant="outline" size="sm" :disabled="saving" @click="handleSave">
+                    {{ saving ? 'Saving…' : 'Save' }}
+                </Button>
+                <Button size="sm" :disabled="publishing" @click="publishModalOpen = true">
+                    {{ publishing ? 'Publishing…' : 'Publish' }}
+                </Button>
             </div>
         </header>
 
         <div class="flex flex-1 overflow-hidden">
-            <!-- Assets Panel -->
-            <aside class="w-64 overflow-y-auto border-r p-4">
-                <h2 class="mb-4 font-semibold">Assets</h2>
-                <p class="text-sm text-gray-500">
-                    {{ assets.length }} assets available
-                </p>
-            </aside>
+            <BuilderAssetsPanel :assets="assets" :characters="characters" />
 
-            <!-- Canvas -->
-            <main class="flex-1 bg-gray-100 p-4">
-                <div class="mx-auto aspect-[3/1] max-w-4xl bg-white shadow">
-                    <p class="p-8 text-center text-gray-400">
-                        Konva canvas will render here
-                    </p>
-                </div>
+            <main class="min-w-0 flex-1">
+                <BuilderCanvas
+                    :project-data="projectData"
+                    :assets="assetsForCanvas"
+                    :selected-layer="selectedLayer"
+                    :on-add-layer="addLayer"
+                    :on-update-layer="updateLayerById"
+                    :on-remove-layer="removeLayer"
+                    @update:selected-layer="selectedLayer = $event"
+                />
             </main>
 
-            <!-- Layers Panel -->
-            <aside class="w-64 overflow-y-auto border-l p-4">
-                <h2 class="mb-4 font-semibold">Layers</h2>
-                <div v-for="panel in comic.project_data.panels" :key="panel.id">
-                    <h3 class="text-sm font-medium">{{ panel.id }}</h3>
-                </div>
-            </aside>
+            <BuilderLayersPanel
+                :project-data="projectData"
+                :assets="assetsForCanvas"
+                :selected-layer="selectedLayer"
+                :on-reorder="reorderLayer"
+                :on-toggle-visibility="setLayerVisibility"
+                :on-delete="removeLayer"
+                @update:selected-layer="selectedLayer = $event"
+            />
         </div>
     </div>
+
+    <PublishModal
+        :open="publishModalOpen"
+        :comic-title="comic.title"
+        @close="publishModalOpen = false"
+        @publish="handlePublish"
+    />
 </template>
