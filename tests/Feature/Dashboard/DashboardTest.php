@@ -1,8 +1,8 @@
 <?php
 
-use App\Models\User;
-use App\Models\Comic;
 use App\Enums\ComicStatus;
+use App\Models\Comic;
+use App\Models\User;
 
 test('dashboard requires authentication', function () {
     $response = $this->get('/dashboard');

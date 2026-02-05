@@ -14,7 +14,7 @@ class AssetFactory extends Factory
     {
         return [
             'name' => fake()->words(2, true),
-            'file_path' => 'assets/' . fake()->uuid() . '.svg',
+            'file_path' => 'assets/'.fake()->uuid().'.svg',
             'category' => fake()->randomElement(AssetCategory::cases()),
             'character_id' => null,
             'thumbnail_path' => null,

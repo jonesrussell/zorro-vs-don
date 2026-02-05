@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\Comic;
 use App\Enums\ComicStatus;
+use App\Models\Comic;
 
 test('command publishes scheduled comics that are due', function () {
     $dueComic = Comic::factory()->scheduled(now()->subHour())->create();

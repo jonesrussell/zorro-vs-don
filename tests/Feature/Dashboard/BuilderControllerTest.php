@@ -1,9 +1,9 @@
 <?php
 
-use App\Models\User;
-use App\Models\Comic;
 use App\Models\Asset;
 use App\Models\Character;
+use App\Models\Comic;
+use App\Models\User;
 
 test('builder requires authentication', function () {
     $comic = Comic::factory()->create();

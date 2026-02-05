@@ -13,7 +13,7 @@ class ComicFactory extends Factory
 {
     public function definition(): array
     {
-        $title = 'Episode ' . fake()->numberBetween(1, 100) . ': ' . fake()->sentence(3);
+        $title = 'Episode '.fake()->numberBetween(1, 100).': '.fake()->sentence(3);
 
         return [
             'title' => $title,
@@ -34,7 +34,7 @@ class ComicFactory extends Factory
         ]);
     }
 
-    public function scheduled(\DateTimeInterface $at = null): static
+    public function scheduled(?\DateTimeInterface $at = null): static
     {
         return $this->state(fn (array $attributes) => [
             'status' => ComicStatus::Scheduled,

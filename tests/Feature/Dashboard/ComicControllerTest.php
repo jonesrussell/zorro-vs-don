@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\User;
 use App\Models\Comic;
+use App\Models\User;
 
 test('comics index requires authentication', function () {
     $this->get('/dashboard/comics')->assertRedirect('/login');

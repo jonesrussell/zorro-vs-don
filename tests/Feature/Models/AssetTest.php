@@ -1,9 +1,9 @@
 <?php
 
+use App\Enums\AssetCategory;
 use App\Models\Asset;
 use App\Models\Character;
 use App\Models\Tag;
-use App\Enums\AssetCategory;
 
 test('asset can be created with required attributes', function () {
     $asset = Asset::factory()->create([

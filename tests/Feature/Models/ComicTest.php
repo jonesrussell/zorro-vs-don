@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\Comic;
 use App\Enums\ComicStatus;
+use App\Models\Comic;
 
 test('comic can be created with required attributes', function () {
     $comic = Comic::factory()->create([
