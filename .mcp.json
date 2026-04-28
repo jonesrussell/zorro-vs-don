@@ -1,0 +1,12 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "wsl.exe",
+            "args": [
+                "/home/linuxbrew/.linuxbrew/Cellar/php@8.4/8.4.17/bin/php",
+                "/home/fsd42/dev/zorro-vs-don/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
