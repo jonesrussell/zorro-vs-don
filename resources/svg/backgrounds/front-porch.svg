@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Sky -->
+  <rect x="0" y="0" width="400" height="200" fill="#87CEEB"/>
+  <!-- Sun -->
+  <circle cx="340" cy="60" r="30" fill="#FFD700"/>
+  <!-- Cloud -->
+  <ellipse cx="100" cy="50" rx="40" ry="15" fill="#FFF"/>
+  <ellipse cx="130" cy="45" rx="30" ry="12" fill="#FFF"/>
+  <ellipse cx="75" cy="48" rx="25" ry="10" fill="#FFF"/>
+  <!-- House wall -->
+  <rect x="0" y="80" width="400" height="200" fill="#f5e6ca"/>
+  <!-- Porch roof -->
+  <polygon points="0,80 400,80 400,100 0,100" fill="#6B5B45" stroke="#000" stroke-width="2"/>
+  <!-- Door -->
+  <rect x="150" y="110" width="80" height="160" fill="#8B4513" stroke="#000" stroke-width="2"/>
+  <!-- Door panels -->
+  <rect x="160" y="120" width="25" height="40" fill="#6B3A10" stroke="#000" stroke-width="1"/>
+  <rect x="195" y="120" width="25" height="40" fill="#6B3A10" stroke="#000" stroke-width="1"/>
+  <rect x="160" y="175" width="25" height="55" fill="#6B3A10" stroke="#000" stroke-width="1"/>
+  <rect x="195" y="175" width="25" height="55" fill="#6B3A10" stroke="#000" stroke-width="1"/>
+  <!-- Door knob -->
+  <circle cx="218" cy="200" r="5" fill="#B8860B" stroke="#000" stroke-width="1"/>
+  <!-- Porch floor -->
+  <rect x="0" y="270" width="400" height="40" fill="#8B7355" stroke="#000" stroke-width="2"/>
+  <!-- Steps -->
+  <rect x="100" y="310" width="200" height="25" fill="#A09080" stroke="#000" stroke-width="2"/>
+  <rect x="120" y="335" width="160" height="25" fill="#A09080" stroke="#000" stroke-width="2"/>
+  <rect x="140" y="360" width="120" height="25" fill="#A09080" stroke="#000" stroke-width="2"/>
+  <!-- Railing left -->
+  <rect x="30" y="140" width="6" height="130" fill="#8B7355" stroke="#000" stroke-width="1"/>
+  <rect x="60" y="140" width="6" height="130" fill="#8B7355" stroke="#000" stroke-width="1"/>
+  <rect x="25" y="140" width="48" height="6" fill="#8B7355" stroke="#000" stroke-width="1"/>
+  <!-- Railing right -->
+  <rect x="320" y="140" width="6" height="130" fill="#8B7355" stroke="#000" stroke-width="1"/>
+  <rect x="350" y="140" width="6" height="130" fill="#8B7355" stroke="#000" stroke-width="1"/>
+  <rect x="315" y="140" width="48" height="6" fill="#8B7355" stroke="#000" stroke-width="1"/>
+  <!-- Potted plant left -->
+  <rect x="50" y="240" width="30" height="30" fill="#A0522D" stroke="#000" stroke-width="2"/>
+  <circle cx="65" cy="230" r="15" fill="#4CAF50" stroke="#000" stroke-width="1"/>
+  <circle cx="55" cy="225" r="10" fill="#5CBF60" stroke="#000" stroke-width="1"/>
+  <!-- Potted plant right -->
+  <rect x="310" y="240" width="30" height="30" fill="#A0522D" stroke="#000" stroke-width="2"/>
+  <circle cx="325" cy="230" r="15" fill="#4CAF50" stroke="#000" stroke-width="1"/>
+  <circle cx="335" cy="225" r="10" fill="#5CBF60" stroke="#000" stroke-width="1"/>
+  <!-- Ground -->
+  <rect x="0" y="385" width="400" height="15" fill="#4CAF50"/>
+</svg>

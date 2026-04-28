@@ -1,7 +1,7 @@
 {
     "agents": [
-        "claude_code",
-        "cursor"
+        "cursor",
+        "claude_code"
     ],
     "guidelines": true,
     "herd_mcp": false,

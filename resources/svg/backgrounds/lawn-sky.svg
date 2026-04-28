@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Sky -->
+  <rect x="0" y="0" width="400" height="260" fill="#87CEEB"/>
+  <!-- Sun -->
+  <circle cx="320" cy="55" r="30" fill="#FFD700"/>
+  <!-- Clouds -->
+  <ellipse cx="80" cy="45" rx="45" ry="15" fill="#FFF"/>
+  <ellipse cx="110" cy="40" rx="30" ry="12" fill="#FFF"/>
+  <ellipse cx="220" cy="70" rx="35" ry="12" fill="#FFF"/>
+  <ellipse cx="250" cy="65" rx="25" ry="10" fill="#FFF"/>
+</svg>

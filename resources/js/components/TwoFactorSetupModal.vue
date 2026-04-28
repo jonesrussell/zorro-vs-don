@@ -93,6 +93,24 @@ const resetModalState = () => {
     code.value = '';
 };
 
+function getConfirmCodeError(
+    errs: Record<string, unknown> | undefined,
+): string | undefined {
+    if (!errs) return undefined;
+    const nested = errs.confirmTwoFactorAuthentication;
+    if (nested && typeof nested === 'object' && 'code' in nested) {
+        const code = (nested as { code: string | string[] }).code;
+        return Array.isArray(code) ? code[0] : code;
+    }
+    if (typeof nested === 'string') return nested;
+    const flat = errs.code;
+    return typeof flat === 'string'
+        ? flat
+        : Array.isArray(flat)
+          ? flat[0]
+          : undefined;
+}
+
 watch(
     () => isOpen.value,
     async (isOpen) => {
@@ -266,10 +284,7 @@ watch(
                                     </InputOTPGroup>
                                 </InputOTP>
                                 <InputError
-                                    :message="
-                                        errors?.confirmTwoFactorAuthentication
-                                            ?.code
-                                    "
+                                    :message="getConfirmCodeError(errors)"
                                 />
                             </div>
 

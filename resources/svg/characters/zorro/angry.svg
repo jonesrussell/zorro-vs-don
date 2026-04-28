@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160">
+  <!-- Tail (puffed up, arched) -->
+  <path d="M85 115 Q108 105 110 85 Q112 65 100 60" fill="none" stroke="#1a1a2e" stroke-width="10" stroke-linecap="round"/>
+  <path d="M85 115 Q108 105 110 85 Q112 65 100 60" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+  <!-- Body (slightly hunched) -->
+  <ellipse cx="60" cy="98" rx="30" ry="32" fill="#1a1a2e" stroke="#000" stroke-width="3"/>
+  <!-- Belly patch -->
+  <ellipse cx="60" cy="102" rx="18" ry="20" fill="#fff" opacity="0.9"/>
+  <!-- Left leg -->
+  <rect x="40" y="125" width="12" height="22" rx="6" fill="#1a1a2e" stroke="#000" stroke-width="3"/>
+  <!-- Right leg -->
+  <rect x="68" y="125" width="12" height="22" rx="6" fill="#1a1a2e" stroke="#000" stroke-width="3"/>
+  <!-- Left foot -->
+  <ellipse cx="46" cy="148" rx="8" ry="5" fill="#1a1a2e" stroke="#000" stroke-width="3"/>
+  <!-- Right foot -->
+  <ellipse cx="74" cy="148" rx="8" ry="5" fill="#1a1a2e" stroke="#000" stroke-width="3"/>
+  <!-- Head -->
+  <circle cx="60" cy="45" r="25" fill="#1a1a2e" stroke="#000" stroke-width="3"/>
+  <!-- Left ear (flattened slightly) -->
+  <polygon points="42,28 32,12 50,22" fill="#1a1a2e" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="43,26 37,17 49,23" fill="#e8a0bf"/>
+  <!-- Right ear (flattened slightly) -->
+  <polygon points="78,28 88,12 70,22" fill="#1a1a2e" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="77,26 83,17 71,23" fill="#e8a0bf"/>
+  <!-- Angry left eyebrow -->
+  <line x1="42" y1="32" x2="56" y2="36" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+  <!-- Angry right eyebrow -->
+  <line x1="78" y1="32" x2="64" y2="36" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+  <!-- Left eye (narrowed) -->
+  <ellipse cx="50" cy="43" rx="7" ry="6" fill="#fff" stroke="#000" stroke-width="2"/>
+  <circle cx="52" cy="43" r="3" fill="#000"/>
+  <!-- Right eye (narrowed) -->
+  <ellipse cx="70" cy="43" rx="7" ry="6" fill="#fff" stroke="#000" stroke-width="2"/>
+  <circle cx="68" cy="43" r="3" fill="#000"/>
+  <!-- Nose -->
+  <ellipse cx="60" cy="52" rx="3" ry="2" fill="#e8a0bf" stroke="#000" stroke-width="1.5"/>
+  <!-- Angry mouth (frown with teeth) -->
+  <path d="M50 58 Q60 52 70 58" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Whiskers left (angled down angrily) -->
+  <line x1="35" y1="48" x2="16" y2="46" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="35" y1="52" x2="16" y2="54" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="35" y1="56" x2="16" y2="62" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Whiskers right (angled down angrily) -->
+  <line x1="85" y1="48" x2="104" y2="46" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="85" y1="52" x2="104" y2="54" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="85" y1="56" x2="104" y2="62" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Clenched fists -->
+  <path d="M32 85 Q18 92 22 102" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+  <path d="M88 85 Q102 92 98 102" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+  <path d="M32 85 Q18 92 22 102" fill="none" stroke="#1a1a2e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M88 85 Q102 92 98 102" fill="none" stroke="#1a1a2e" stroke-width="3" stroke-linecap="round"/>
+</svg>

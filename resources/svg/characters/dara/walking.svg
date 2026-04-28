@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160">
+  <!-- Hair behind flowing back -->
+  <path d="M40 20 Q60 0 80 20 L90 65 Q60 75 35 65 Z" fill="#4a2c0a" stroke="#000" stroke-width="3"/>
+  <!-- Head -->
+  <ellipse cx="60" cy="30" rx="20" ry="22" fill="#f5deb3" stroke="#000" stroke-width="3"/>
+  <!-- Hair front -->
+  <path d="M40 20 Q50 8 60 10 Q70 8 80 20 Q78 12 60 10 Q42 12 40 20Z" fill="#4a2c0a" stroke="#000" stroke-width="2"/>
+  <!-- Hair flowing behind -->
+  <path d="M80 25 Q95 35 95 55 Q98 70 90 80" fill="none" stroke="#4a2c0a" stroke-width="8" stroke-linecap="round"/>
+  <path d="M40 25 Q35 40 36 60" fill="none" stroke="#4a2c0a" stroke-width="6"/>
+  <!-- Eyes -->
+  <circle cx="52" cy="30" r="2.5" fill="#000"/>
+  <circle cx="68" cy="30" r="2.5" fill="#000"/>
+  <!-- Nose -->
+  <line x1="60" y1="33" x2="58" y2="37" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Mouth -->
+  <path d="M54 42 Q60 46 66 42" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+  <!-- Neck -->
+  <rect x="55" y="50" width="10" height="8" fill="#f5deb3" stroke="#000" stroke-width="2"/>
+  <!-- Body / Red top -->
+  <path d="M38 58 L82 58 L84 95 L36 95 Z" fill="#c0392b" stroke="#000" stroke-width="3"/>
+  <!-- Left arm forward -->
+  <line x1="38" y1="62" x2="28" y2="82" stroke="#000" stroke-width="3"/>
+  <circle cx="28" cy="82" r="4" fill="#f5deb3" stroke="#000" stroke-width="2"/>
+  <!-- Right arm back -->
+  <line x1="82" y1="62" x2="92" y2="85" stroke="#000" stroke-width="3"/>
+  <circle cx="92" cy="85" r="4" fill="#f5deb3" stroke="#000" stroke-width="2"/>
+  <!-- Left leg forward -->
+  <path d="M45 95 L32 130 L32 145" fill="none" stroke="#3b5998" stroke-width="12" stroke-linecap="round"/>
+  <!-- Right leg back -->
+  <path d="M72 95 L85 130 L88 145" fill="none" stroke="#3b5998" stroke-width="12" stroke-linecap="round"/>
+  <!-- Shoes -->
+  <ellipse cx="30" cy="148" rx="10" ry="5" fill="#333" stroke="#000" stroke-width="2"/>
+  <ellipse cx="90" cy="148" rx="10" ry="5" fill="#333" stroke="#000" stroke-width="2"/>
+</svg>

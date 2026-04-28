@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Tree trunk -->
+  <rect x="55" y="160" width="30" height="100" fill="#8B4513" stroke="#000" stroke-width="2"/>
+  <!-- Tree canopy -->
+  <circle cx="70" cy="130" r="50" fill="#2E7D32" stroke="#000" stroke-width="2"/>
+  <circle cx="40" cy="145" r="35" fill="#388E3C" stroke="#000" stroke-width="2"/>
+  <circle cx="100" cy="145" r="35" fill="#388E3C" stroke="#000" stroke-width="2"/>
+  <circle cx="70" cy="100" r="35" fill="#43A047" stroke="#000" stroke-width="2"/>
+</svg>

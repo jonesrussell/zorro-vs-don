@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160">
+  <!-- Tail (perky, upright) -->
+  <path d="M85 120 Q100 100 95 75 Q92 62 85 68" fill="none" stroke="#1a1a2e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M85 120 Q100 100 95 75 Q92 62 85 68" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+  <!-- Body -->
+  <ellipse cx="60" cy="95" rx="30" ry="35" fill="#1a1a2e" stroke="#000" stroke-width="3"/>
+  <!-- Belly patch -->
+  <ellipse cx="60" cy="100" rx="18" ry="22" fill="#fff" opacity="0.9"/>
+  <!-- Left leg -->
+  <rect x="40" y="125" width="12" height="22" rx="6" fill="#1a1a2e" stroke="#000" stroke-width="3"/>
+  <!-- Right leg -->
+  <rect x="68" y="125" width="12" height="22" rx="6" fill="#1a1a2e" stroke="#000" stroke-width="3"/>
+  <!-- Left foot -->
+  <ellipse cx="46" cy="148" rx="8" ry="5" fill="#1a1a2e" stroke="#000" stroke-width="3"/>
+  <!-- Right foot -->
+  <ellipse cx="74" cy="148" rx="8" ry="5" fill="#1a1a2e" stroke="#000" stroke-width="3"/>
+  <!-- Head -->
+  <circle cx="60" cy="45" r="25" fill="#1a1a2e" stroke="#000" stroke-width="3"/>
+  <!-- Left ear -->
+  <polygon points="42,28 35,8 50,22" fill="#1a1a2e" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="44,26 39,14 49,23" fill="#e8a0bf"/>
+  <!-- Right ear -->
+  <polygon points="78,28 85,8 70,22" fill="#1a1a2e" stroke="#000" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="76,26 81,14 71,23" fill="#e8a0bf"/>
+  <!-- Happy squinted eyes (curved arcs) -->
+  <path d="M43 40 Q50 34 57 40" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+  <path d="M63 40 Q70 34 77 40" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>
+  <!-- Rosy cheeks -->
+  <circle cx="42" cy="50" r="5" fill="#e8a0bf" opacity="0.6"/>
+  <circle cx="78" cy="50" r="5" fill="#e8a0bf" opacity="0.6"/>
+  <!-- Nose -->
+  <ellipse cx="60" cy="48" rx="3" ry="2" fill="#e8a0bf" stroke="#000" stroke-width="1.5"/>
+  <!-- Big happy smile -->
+  <path d="M48 54 Q60 66 72 54" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M50 54 Q60 63 70 54" fill="#fff"/>
+  <!-- Whiskers left -->
+  <line x1="35" y1="46" x2="16" y2="42" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="35" y1="50" x2="16" y2="50" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="35" y1="54" x2="16" y2="58" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Whiskers right -->
+  <line x1="85" y1="46" x2="104" y2="42" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="85" y1="50" x2="104" y2="50" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="85" y1="54" x2="104" y2="58" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Arms raised happily -->
+  <path d="M32 82 Q18 72 20 62" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+  <path d="M88 82 Q102 72 100 62" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round"/>
+  <path d="M32 82 Q18 72 20 62" fill="none" stroke="#1a1a2e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M88 82 Q102 72 100 62" fill="none" stroke="#1a1a2e" stroke-width="3" stroke-linecap="round"/>
+</svg>

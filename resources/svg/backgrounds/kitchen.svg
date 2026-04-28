@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Walls -->
+  <rect x="0" y="0" width="400" height="280" fill="#e8e0d4"/>
+  <!-- Floor tiles -->
+  <rect x="0" y="280" width="400" height="120" fill="#C4B9A0"/>
+  <line x1="0" y1="320" x2="400" y2="320" stroke="#B0A58C" stroke-width="1"/>
+  <line x1="0" y1="360" x2="400" y2="360" stroke="#B0A58C" stroke-width="1"/>
+  <line x1="80" y1="280" x2="80" y2="400" stroke="#B0A58C" stroke-width="1"/>
+  <line x1="160" y1="280" x2="160" y2="400" stroke="#B0A58C" stroke-width="1"/>
+  <line x1="240" y1="280" x2="240" y2="400" stroke="#B0A58C" stroke-width="1"/>
+  <line x1="320" y1="280" x2="320" y2="400" stroke="#B0A58C" stroke-width="1"/>
+  <!-- Backsplash tiles -->
+  <rect x="0" y="120" width="400" height="60" fill="#D4C5A9"/>
+  <line x1="0" y1="150" x2="400" y2="150" stroke="#C4B599" stroke-width="1"/>
+  <line x1="50" y1="120" x2="50" y2="180" stroke="#C4B599" stroke-width="1"/>
+  <line x1="100" y1="120" x2="100" y2="180" stroke="#C4B599" stroke-width="1"/>
+  <line x1="150" y1="120" x2="150" y2="180" stroke="#C4B599" stroke-width="1"/>
+  <line x1="200" y1="120" x2="200" y2="180" stroke="#C4B599" stroke-width="1"/>
+  <line x1="250" y1="120" x2="250" y2="180" stroke="#C4B599" stroke-width="1"/>
+  <line x1="300" y1="120" x2="300" y2="180" stroke="#C4B599" stroke-width="1"/>
+  <line x1="350" y1="120" x2="350" y2="180" stroke="#C4B599" stroke-width="1"/>
+  <!-- Upper cabinets -->
+  <rect x="10" y="20" width="80" height="95" fill="#6B5B45" stroke="#000" stroke-width="2"/>
+  <rect x="100" y="20" width="80" height="95" fill="#6B5B45" stroke="#000" stroke-width="2"/>
+  <circle cx="80" cy="67" r="4" fill="#B8860B" stroke="#000" stroke-width="1"/>
+  <circle cx="170" cy="67" r="4" fill="#B8860B" stroke="#000" stroke-width="1"/>
+  <!-- Upper cabinet right -->
+  <rect x="280" y="20" width="110" height="95" fill="#6B5B45" stroke="#000" stroke-width="2"/>
+  <circle cx="350" cy="67" r="4" fill="#B8860B" stroke="#000" stroke-width="1"/>
+  <!-- Counter -->
+  <rect x="0" y="180" width="400" height="20" fill="#d4c5a9" stroke="#000" stroke-width="2"/>
+  <!-- Lower cabinets -->
+  <rect x="0" y="200" width="120" height="80" fill="#6B5B45" stroke="#000" stroke-width="2"/>
+  <rect x="130" y="200" width="120" height="80" fill="#6B5B45" stroke="#000" stroke-width="2"/>
+  <rect x="260" y="200" width="140" height="80" fill="#6B5B45" stroke="#000" stroke-width="2"/>
+  <circle cx="60" cy="240" r="4" fill="#B8860B" stroke="#000" stroke-width="1"/>
+  <circle cx="190" cy="240" r="4" fill="#B8860B" stroke="#000" stroke-width="1"/>
+  <circle cx="330" cy="240" r="4" fill="#B8860B" stroke="#000" stroke-width="1"/>
+  <!-- Sink -->
+  <rect x="200" y="183" width="60" height="12" rx="3" fill="#A9A9A9" stroke="#000" stroke-width="2"/>
+  <!-- Faucet -->
+  <rect x="225" y="160" width="8" height="25" fill="#A9A9A9" stroke="#000" stroke-width="1"/>
+  <path d="M223 160 Q229 150 235 160" fill="none" stroke="#A9A9A9" stroke-width="3"/>
+  <!-- Window above sink -->
+  <rect x="200" y="30" width="70" height="80" fill="#87CEEB" stroke="#000" stroke-width="2"/>
+  <line x1="235" y1="30" x2="235" y2="110" stroke="#000" stroke-width="2"/>
+  <line x1="200" y1="70" x2="270" y2="70" stroke="#000" stroke-width="2"/>
+</svg>

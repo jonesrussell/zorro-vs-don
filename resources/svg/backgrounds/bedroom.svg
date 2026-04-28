@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <!-- Walls -->
+  <rect x="0" y="0" width="400" height="280" fill="#d4e6f1"/>
+  <!-- Floor -->
+  <rect x="0" y="280" width="400" height="120" fill="#8B7355"/>
+  <!-- Baseboard -->
+  <rect x="0" y="275" width="400" height="10" fill="#6B5B45" stroke="#000" stroke-width="1"/>
+  <!-- Window -->
+  <rect x="240" y="40" width="100" height="120" fill="#87CEEB" stroke="#000" stroke-width="2"/>
+  <line x1="290" y1="40" x2="290" y2="160" stroke="#000" stroke-width="2"/>
+  <line x1="240" y1="100" x2="340" y2="100" stroke="#000" stroke-width="2"/>
+  <rect x="235" y="35" width="110" height="10" fill="#6B5B45" stroke="#000" stroke-width="1"/>
+  <!-- Curtain left -->
+  <path d="M235 45 Q225 100 235 160 L245 160 Q238 100 245 45 Z" fill="#7B9EC4" stroke="#000" stroke-width="1"/>
+  <!-- Curtain right -->
+  <path d="M345 45 Q355 100 345 160 L335 160 Q342 100 335 45 Z" fill="#7B9EC4" stroke="#000" stroke-width="1"/>
+  <!-- Bed headboard -->
+  <rect x="20" y="160" width="220" height="60" rx="5" fill="#8B4513" stroke="#000" stroke-width="2"/>
+  <!-- Bed mattress -->
+  <rect x="20" y="220" width="220" height="60" rx="3" fill="#FFF" stroke="#000" stroke-width="2"/>
+  <!-- Blanket -->
+  <rect x="20" y="240" width="220" height="40" rx="3" fill="#5B7FA5" stroke="#000" stroke-width="2"/>
+  <!-- Pillow left -->
+  <rect x="40" y="222" width="60" height="22" rx="10" fill="#F5F5F5" stroke="#000" stroke-width="1"/>
+  <!-- Pillow right -->
+  <rect x="120" y="222" width="60" height="22" rx="10" fill="#F5F5F5" stroke="#000" stroke-width="1"/>
+  <!-- Nightstand -->
+  <rect x="260" y="230" width="60" height="50" fill="#8B4513" stroke="#000" stroke-width="2"/>
+  <!-- Nightstand drawer -->
+  <rect x="268" y="245" width="44" height="15" fill="#6B3A10" stroke="#000" stroke-width="1"/>
+  <circle cx="290" cy="253" r="3" fill="#B8860B" stroke="#000" stroke-width="1"/>
+  <!-- Lamp base -->
+  <rect x="280" y="210" width="20" height="25" fill="#B8860B" stroke="#000" stroke-width="2"/>
+  <!-- Lamp shade -->
+  <polygon points="270,210 310,210 318,180 262,180" fill="#F5DEB3" stroke="#000" stroke-width="2"/>
+  <!-- Rug -->
+  <rect x="50" y="310" width="180" height="60" rx="5" fill="#7B9EC4" stroke="#000" stroke-width="2"/>
+  <rect x="60" y="318" width="160" height="44" rx="3" fill="#8CABC4"/>
+  <!-- Wall picture -->
+  <rect x="80" y="60" width="80" height="60" fill="#DEB887" stroke="#000" stroke-width="2"/>
+  <rect x="87" y="67" width="66" height="46" fill="#87CEEB"/>
+  <circle cx="105" cy="100" r="8" fill="#FFD700"/>
+</svg>
